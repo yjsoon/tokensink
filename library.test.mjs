@@ -23,16 +23,18 @@ test('every seed note has at least one card', () => {
   assert.deepEqual(notes.filter((name) => !prompts.some((p) => p.note === name)), [])
 })
 
-test('post dates are exact unless the note has no dated source, and never after the note was saved', () => {
+test('post dates are exact unless the note has no dated source, and not after the note was saved', () => {
   const approximate = new Set(prompts.filter((p) => p.approximate).map((p) => p.note.split(/[ ,—]/)[0]))
   assert.deepEqual(
     [...approximate].sort(),
-    ['Adversarial', 'Bombadil', 'Break-it', 'Deeper', 'Exhaustive', 'Goated', 'Two-stage'],
+    ['Adversarial', 'Bombadil', 'Break-it', 'Deeper', 'Exhaustive', 'Two-stage'],
   )
   for (const p of prompts) {
     const dates = seed(p.note).match(/^(?:saved|date): (\S+)/gm) ?? []
     const saved = dates.map((line) => line.split(' ')[1]).sort().at(-1)
-    assert.ok(!saved || p.publishedAt <= saved, `${p.title} ${p.publishedAt} > ${saved}`)
+    // Notes record dates in the saver's time zone, so allow one day against Singapore post dates.
+    const lead = Date.parse(p.publishedAt) - Date.parse(saved)
+    assert.ok(!saved || lead <= 864e5, `${p.title} ${p.publishedAt} > ${saved}`)
     assert.match(p.publishedAt, /^20\d\d-\d\d-\d\d$/, p.title)
     assert.ok(p.era.length >= 3, p.title)
   }

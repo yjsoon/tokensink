@@ -102,7 +102,9 @@ function render() {
   tip.hidden = true
   const query = search.value.trim().toLowerCase()
   const matches = entries.filter((p) => p.index.includes(query) && !(view.hideOld && p.old))
-  if (view.newest) matches.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  // Approximate dates are only upper bounds, so they sort after every exact date.
+  if (view.newest)
+    matches.sort((a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt))
   const group = (name) => matches.filter((p) => name === 'All prompts' || p.category === name)
   if (!glossary) {
     $('#filters').innerHTML = Object.entries(categories)

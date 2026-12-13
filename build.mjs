@@ -17,9 +17,10 @@ const categories = {
 }
 const prompts = []
 const notes = readdirSync('seed/prompts')
-// Each card's era is the newest model of each family released on or before the post date.
+// Each card's era is the newest GPT, Opus and Gemini released on or before the post date.
+// models.json also lists Sonnet releases, which the era leaves out.
 const era = (date) =>
-  ['GPT', 'Opus', 'Sonnet', 'Gemini'].flatMap(
+  ['GPT', 'Opus', 'Gemini'].flatMap(
     (family) => models.filter((m) => m.family === family && m.releasedAt <= date).at(-1)?.model ?? [],
   )
 // Notes without any date were saved by the time they were seeded into this repository.
@@ -41,7 +42,9 @@ function add(
   // An X status ID encodes its post time: (id >> 22) + Twitter's epoch, in milliseconds.
   const status = sources[0].match(/^https:\/\/x\.com\/\w+\/status\/(\d+)/)?.[1]
   const publishedAt = status
-    ? new Date(Number((BigInt(status) >> 22n) + 1288834974657n)).toISOString().slice(0, 10)
+    ? new Date(Number((BigInt(status) >> 22n) + 1288834974657n)).toLocaleDateString('en-CA', {
+        timeZone: 'Asia/Singapore',
+      })
     : (published ?? String(meta.date ?? meta.saved ?? seeded))
   const approximate = !status && !published
   // Pair all fences before filtering so a shell block's closing fence can't open a prompt.
@@ -113,6 +116,8 @@ add(
   ['Simplify a diff', 'Incremental commits', 'API and documentation pass', 'Agent handoff'],
   {
     extract: (raw) => [...raw.matchAll(/^> (.+)$/gm)].map((m) => m[1]),
+    // The screenshotted note says "dated September 10, 2026".
+    published: '2026-09-10',
   },
 )
 add(

@@ -248,6 +248,10 @@ dl {
   cursor: help;
   font-variant-numeric: tabular-nums;
 }
+.age:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 1px;
+}
 .fresh {
   color: #1d6b3c;
   background: #e8f5ec;
