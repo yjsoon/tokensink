@@ -150,7 +150,10 @@ add('Why AI', 'Design & copy', ['Write for a human reader'], { coder: [0] })
 
 rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
-cpSync('public/index.html', 'dist/glossary.html')
+writeFileSync(
+  'dist/glossary.html',
+  readFileSync('public/index.html', 'utf8').replace('/point-left.webp', '/handraise.webp'),
+)
 for (const p of prompts) {
   if (p.sources[0].startsWith('https://')) continue
   const image = readFileSync(`seed/prompts/${p.note}`, 'utf8').match(

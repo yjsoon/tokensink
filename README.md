@@ -2,6 +2,8 @@
 
 A library of agent prompts. `seed/prompts/` holds the raw source notes (verbatim prompts, author/source frontmatter).
 
+The palette uses the [logo library’s accent and ink](https://logos.tk.sg/styles.css). The library and glossary use the `point-left` and `handraise` [T Krobot stickers](https://stickers.tk.sg/), respectively.
+
 Use Node 22.12+ and `npm ci`. Run `npm test` to build and check the library, then `npx wrangler dev --local` to preview it. Rebuild after edits.
 
 `build.mjs` selects notes, assigns titles and categories, and extracts the original text. Add definitions in `terms.json`. Only `dist/` is public. Notes without a URL link to a screenshot or a plain-text excerpt.
