@@ -123,9 +123,7 @@ function add(
 }
 
 add('Implicit', 'Review', ['Find implicit state machines'])
-add('Delete-first', 'Simplification', ['Delete-first codebase audit'], {
-  author: 'Anthony Riera (@anthonyriera), edited by YJ',
-})
+add('Delete-first', 'Simplification', ['Delete-first codebase audit'])
 add(
   'Delusional',
   ['Performance', 'Simplification', 'Testing', 'Testing'],

@@ -1,6 +1,6 @@
 ---
-source: pasted by YJ in chat
-author: unknown
+source: https://x.com/sqs/status/2128971579753476468
+author: Quinn Slack (@sqs)
 date: 2026-12-05
 tags: [performance, coding-agents, prompt]
 ---

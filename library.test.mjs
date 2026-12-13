@@ -28,7 +28,7 @@ test('post dates are exact unless the note has no dated source, and not after th
   const approximate = new Set(prompts.filter((p) => p.approximate).map((p) => p.note.split(/[ ,—]/)[0]))
   assert.deepEqual(
     [...approximate].sort(),
-    ['Adversarial', 'Bombadil', 'Break-it', 'Deeper', 'Exhaustive', 'Two-stage'],
+    ['Adversarial', 'Bombadil', 'Break-it', 'Deeper', 'Two-stage'],
   )
   for (const p of prompts) {
     const dates = seed(p.note).match(/^(?:saved|date): (\S+)/gm) ?? []
