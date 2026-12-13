@@ -113,6 +113,11 @@ p {
   color: var(--muted);
   text-wrap: balance;
 }
+.hero a {
+  display: inline;
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
 .hero img {
   height: 118px;
   position: absolute;
