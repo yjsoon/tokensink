@@ -204,8 +204,8 @@ small {
   background: #ffefea;
 }
 #filters button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--ink);
+  background: #9a2c27;
+  color: white;
   font-weight: 680;
 }
 [aria-pressed='true'] small {
