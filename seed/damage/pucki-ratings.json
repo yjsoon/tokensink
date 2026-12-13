@@ -571,5 +571,12 @@
     "category": "Lint & guardrails",
     "damage": 4,
     "reason": "history mining, architecture/type/lint/test guards, formal models, PR per step"
+  },
+  {
+    "id": "approval-first-repo-debloat",
+    "title": "Approval-first repo debloat",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "Six-phase audit with config checks, an approval gate, e2e tests, then hard cuts and a cold retest"
   }
 ]

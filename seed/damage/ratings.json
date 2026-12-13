@@ -674,5 +674,13 @@
     "pucki": 4,
     "model": 4,
     "reason": "Mines history, adds lints, formal models and tests, PR per step"
+  },
+  {
+    "id": "approval-first-repo-debloat",
+    "title": "Approval-first repo debloat",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Audits first, then adds e2e tests and makes hard cuts repo-wide"
   }
 ]

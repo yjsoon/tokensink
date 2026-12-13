@@ -266,6 +266,7 @@ add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
   extract: (_, full) => [full.trimEnd()],
 })
 add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
+add('Approval-first', 'Simplification', ['Approval-first repo debloat'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
