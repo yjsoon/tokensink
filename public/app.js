@@ -24,6 +24,7 @@ function annotate(text) {
 
 $('#library').insertAdjacentHTML('afterbegin', icons.library)
 $('#glossary').insertAdjacentHTML('afterbegin', icons['book-open'])
+$('#github').insertAdjacentHTML('beforeend', icons['arrow-up-right'])
 $(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
 $('label').insertAdjacentHTML('afterbegin', icons.search)
 if (glossary) {
