@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt library · vocabmaxxer</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/logo.svg" />
+  <header>
+    <nav>
+      <a class="brand" href="/"><img alt="" width="31" src="/logo.svg" />vocabmaxxer</a>
+      <a href="/" id="library">Library</a><a id="glossary" href="/glossary">Glossary</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Prompt library</h1>
+      <p>
+        Prompts for coding agents. Hover over
+        <span
+          class="term"
+          tabindex="0"
+          data-def="Words and phrases you can use to describe a task more precisely."
+          >vocab</span
+        >
+        to learn as you go.
+      </p>
+      <img src="/reader.svg" alt="" />
+    </section>
+    <label
+      ><input
+        aria-label="Search library"
+        type="search"
+        placeholder="Search prompts, authors, or terms…"
+      /><kbd>/</kbd></label
+    >
+    <div class="layout">
+      <aside>
+        <h2>Categories</h2>
+        <div id="filters"></div>
+      </aside>
+      <section id="results" aria-label="Results">Loading…</section>
+    </div>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <script type="module" src="/app.js"></script>
+</html>
