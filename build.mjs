@@ -24,7 +24,12 @@ function add(prefix, category, titles, { author, coder = [], extract, reference 
   const sources = [
     meta.sources ?? meta.source ?? raw.match(/^Source: (https:\/\/\S+)/m)?.[1] ?? 'Seed note',
   ].flat()
-  const blocks = extract ? extract(raw) : [...raw.matchAll(/^```\n([\s\S]*?)\n```$/gm)].map((m) => m[1])
+  // Pair all fences before filtering so a shell block's closing fence can't open a prompt.
+  const blocks = extract
+    ? extract(raw)
+    : [...raw.matchAll(/^```([^\n]*)\n([\s\S]*?)^```$/gm)]
+        .filter(([, language]) => !language.trim())
+        .map(([, , text]) => text.replace(/\n$/, ''))
   if (blocks.length !== titles.length) throw Error(`Check prompt count in ${note}`)
   blocks.forEach((text, i) => {
     const group = Array.isArray(category) ? category[i] : category

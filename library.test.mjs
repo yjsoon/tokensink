@@ -14,16 +14,33 @@ test('every entry has verbatim seed text and provenance', () => {
     if (!p.sources[0].startsWith('https://')) assert.ok(readFileSync(`dist${p.localSource}`).length)
     for (const link of p.sources) assert.ok(raw.includes(link) || link === 'Seed note', link)
   }
-  for (const name of notes) {
-    if (/^(Security audit|Break-it lead)/.test(name)) continue
-    const entries = prompts.filter((p) => p.note === name)
-    assert.ok(entries.length, name)
-    for (const block of seed(name).matchAll(/^```\n([\s\S]*?)\n```$/gm)) {
-      assert.ok(
-        entries.some((p) => p.text === block[1]),
-        name,
-      )
+})
+
+test('the Bombadil run prompt credits Coder for its wording', () => {
+  assert.equal(prompts.find((p) => p.note.startsWith('Bombadil'))?.coder, true)
+})
+
+test('cards from fenced notes match complete prompt blocks, never commands or intervening prose', () => {
+  for (const name of new Set(prompts.map((p) => p.note))) {
+    const raw = seed(name).split('## Note (Coder)')[0]
+    if (!raw.includes('```')) {
+      assert.match(name, /^(Game dev|Goated|Lock golden|Make CI|Performance hot-path)/)
+      continue
     }
+    const expected = []
+    let start
+    const lines = raw.split('\n')
+    for (const [i, line] of lines.entries()) {
+      if (!line.startsWith('```')) continue
+      if (start === undefined) start = i
+      else {
+        assert.equal(line, '```', name)
+        if (lines[start] === '```') expected.push(lines.slice(start + 1, i).join('\n'))
+        start = undefined
+      }
+    }
+    assert.equal(start, undefined, name)
+    assert.deepEqual(prompts.filter((p) => p.note === name).map((p) => p.text), expected, name)
   }
 })
 
