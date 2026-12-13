@@ -430,6 +430,7 @@ dt {
   .brand img {
     width: 26px;
   }
+  #github span,
   nav svg,
   kbd,
   h2 {
