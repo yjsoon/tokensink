@@ -1,5 +1,6 @@
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
+import { writeAgentLibrary } from './agent-library.mjs'
 import models from './models.json' with { type: 'json' }
 import terms from './terms.json' with { type: 'json' }
 
@@ -293,3 +294,4 @@ for (const key of [
   icons[key] = readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
 }
 writeFileSync('dist/library.json', JSON.stringify({ prompts, terms, categories, icons }))
+writeAgentLibrary(prompts)

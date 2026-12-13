@@ -3,6 +3,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Prompt library · vocabmaxxer</title>
+  <link rel="alternate" type="application/json" href="/prompts.json" />
   <link rel="stylesheet" href="/style.css" />
   <link rel="icon" href="/logo.svg" />
   <header>
@@ -40,7 +41,9 @@
         <h2>View</h2>
         <div id="view"></div>
       </aside>
-      <section id="results" aria-label="Results">Loading…</section>
+      <section id="results" aria-label="Results">
+        <noscript><a href="/llms.txt">Browse prompts by task in plain text</a></noscript>
+      </section>
     </div>
   </main>
   <div id="tip" role="tooltip" hidden></div>
