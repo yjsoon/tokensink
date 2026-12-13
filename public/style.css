@@ -184,6 +184,7 @@ button,
 summary {
   cursor: pointer;
 }
+aside summary,
 #filters button,
 #view button {
   width: 100%;
@@ -198,6 +199,7 @@ small {
   font-size: inherit;
   color: var(--muted);
 }
+aside summary:hover,
 #filters button:hover,
 #view button:hover,
 .copy:hover,
@@ -215,8 +217,18 @@ small {
   color: var(--accent-dark);
   font-weight: 680;
 }
-aside h2 + div + h2 {
-  margin-top: 28px;
+aside summary {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+#selection:not(:empty) {
+  display: block;
+  margin-left: 22px;
+  font-size: 1rem;
+  font-weight: 680;
+}
+aside h2 {
+  margin-top: 20px;
 }
 [aria-pressed='true'] small {
   color: inherit;
@@ -365,7 +377,7 @@ footer svg {
   width: 15px;
   height: 15px;
 }
-summary {
+article summary {
   margin: 14px 0;
 }
 .dictionary {

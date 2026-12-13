@@ -177,6 +177,7 @@ if (filters) {
     const button = e.target.closest('button')
     if (!button) return
     category = button.dataset.name
+    $('#selection').textContent = category === all ? '' : category
     render()
     button.focus({ preventScroll: true })
     if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
