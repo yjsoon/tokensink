@@ -546,6 +546,14 @@
     "reason": "A standing rule about clean architecture"
   },
   {
+    "id": "parallel-perf-swarm-goal",
+    "title": "Parallel perf swarm goal",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Goal loop swarms the whole project until no speedups remain"
+  },
+  {
     "id": "pesky-bug-workflow",
     "title": "Pesky bug workflow",
     "damage": 5,

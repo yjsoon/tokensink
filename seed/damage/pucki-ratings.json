@@ -462,6 +462,12 @@
     "reason": "standing architecture rule"
   },
   {
+    "id": "parallel-perf-swarm-goal",
+    "title": "Parallel perf swarm goal",
+    "category": "Performance",
+    "damage": 5
+  },
+  {
     "id": "pesky-bug-workflow",
     "title": "Pesky bug workflow",
     "category": "Parallel agents",
