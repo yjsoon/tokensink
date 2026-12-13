@@ -1,0 +1,670 @@
+[
+  {
+    "id": "find-implicit-state-machines",
+    "title": "Find implicit state machines",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Maps state machines repo-wide, fixes reachable bugs with regression tests"
+  },
+  {
+    "id": "delete-first-codebase-audit",
+    "title": "Delete-first codebase audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 3,
+    "astra": 4,
+    "reason": "Audits the whole codebase and implements deletions and simplifications across it"
+  },
+  {
+    "id": "make-it-100x-faster",
+    "title": "Make it 100× faster",
+    "damage": 3,
+    "pucki": 3,
+    "model": 4,
+    "astra": 3,
+    "reason": "Requires measuring a baseline, finding bottlenecks, optimizing, and verifying the speedup"
+  },
+  {
+    "id": "cut-the-codebase-in-half",
+    "title": "Cut the codebase in half",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Repo-wide deletion with full test runs to prove nothing broke"
+  },
+  {
+    "id": "turn-bugs-into-property-tests",
+    "title": "Turn bugs into property tests",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Mines all bug history, writes a property test for each"
+  },
+  {
+    "id": "prove-implicit-invariants",
+    "title": "Prove implicit invariants",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Exhaustive invariant hunt with formal proofs or counterexamples"
+  },
+  {
+    "id": "five-first-time-users",
+    "title": "Five first-time users",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Five subagents walk the live app, merged into one report"
+  },
+  {
+    "id": "build-five-versions",
+    "title": "Build five versions",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Swarm of agents builds five whole game versions in parallel"
+  },
+  {
+    "id": "stress-test-the-map",
+    "title": "Stress-test the map",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Ten thousand bots, loop until every one passes"
+  },
+  {
+    "id": "find-dominant-strategies",
+    "title": "Find dominant strategies",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Bot swarm plays 1,000 matches, then patches degenerate strategies"
+  },
+  {
+    "id": "prove-loot-invariants",
+    "title": "Prove loot invariants",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Effort max: prove every loot invariant or find counterexamples"
+  },
+  {
+    "id": "make-bugs-reproducible",
+    "title": "Make bugs reproducible",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Converts every past bug into a permanent property test"
+  },
+  {
+    "id": "profile-at-120-fps",
+    "title": "Profile at 120 fps",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Profile until 120 fps, then delete half the codebase"
+  },
+  {
+    "id": "verify-the-game",
+    "title": "Verify the game",
+    "damage": 3,
+    "pucki": 2,
+    "model": 3,
+    "astra": 3,
+    "reason": "Boot the game and verify empirically, rally agents back"
+  },
+  {
+    "id": "game-feel-vocabulary",
+    "title": "Game-feel vocabulary",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A vocabulary list, no task"
+  },
+  {
+    "id": "simplify-a-diff",
+    "title": "Simplify a diff",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "One simplification pass over the current diff"
+  },
+  {
+    "id": "incremental-commits",
+    "title": "Incremental commits",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Splits existing work into reviewable commits"
+  },
+  {
+    "id": "api-and-documentation-pass",
+    "title": "API and documentation pass",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Documentation and naming pass over one diff"
+  },
+  {
+    "id": "agent-handoff",
+    "title": "Agent handoff",
+    "damage": 1,
+    "pucki": 2,
+    "model": 1,
+    "astra": 1,
+    "reason": "Writes one handoff prompt"
+  },
+  {
+    "id": "unstick-old-threads",
+    "title": "Unstick old threads",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 5,
+    "reason": "Spawns fresh threads on a new model per stuck task"
+  },
+  {
+    "id": "refactor-bug-prone-areas",
+    "title": "Refactor bug-prone areas",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 4,
+    "reason": "Mines team threads, then deep refactors bug-prone areas"
+  },
+  {
+    "id": "telemetry-driven-jitter-fixes",
+    "title": "Telemetry-driven jitter fixes",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 5,
+    "reason": "Instruments, ships telemetry, waits 12 hours, then prepares fixes"
+  },
+  {
+    "id": "review-the-weeks-main-project",
+    "title": "Review the week’s main project",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Reviews a week of work, drafts improvements with videos"
+  },
+  {
+    "id": "59-lint-rules-for-coding-agents",
+    "title": "59 lint rules for coding agents",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Mines review history, writes lint rules, fixes violations, adds CI"
+  },
+  {
+    "id": "adversarial-unit-test-sweep",
+    "title": "Adversarial unit test sweep",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Adversarial test sweep repeated until the suite passes cleanly"
+  },
+  {
+    "id": "agent-text-audit-and-ablation-eval",
+    "title": "Agent-text audit and ablation eval",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Replicated blinded ablation runs graded by a separate judge model"
+  },
+  {
+    "id": "anti-slop-design-rules",
+    "title": "Anti-slop design rules",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of design rules"
+  },
+  {
+    "id": "anti-slop-rules-edited",
+    "title": "Anti-slop rules, edited",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of design rules"
+  },
+  {
+    "id": "bombadil-browser-fuzzing",
+    "title": "Bombadil browser fuzzing",
+    "damage": 4,
+    "pucki": 4,
+    "model": 3,
+    "astra": 4,
+    "reason": "Runs multiple fuzzing passes, shrinks every violation, and documents reproductions"
+  },
+  {
+    "id": "five-parallel-breakers",
+    "title": "Five parallel breakers",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Five parallel breaker subagents, then fixes and reruns"
+  },
+  {
+    "id": "deeper-not-bigger",
+    "title": "Deeper, not bigger",
+    "damage": 2,
+    "pucki": 2,
+    "model": 1,
+    "astra": 2,
+    "reason": "Identifies expert methods, sources, and validation criteria for one prompt rewrite"
+  },
+  {
+    "id": "combined-design-rules",
+    "title": "Combined design rules",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of design rules"
+  },
+  {
+    "id": "speed-up-page-loads-with-production-traces",
+    "title": "Speed up page loads with production traces",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Exhaustive page-load tuning against traces and prod queries"
+  },
+  {
+    "id": "fix-folksy-ui-copy",
+    "title": "Fix folksy UI copy",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "One copy-editing pass over UI text"
+  },
+  {
+    "id": "frontend-simplification-audit",
+    "title": "Frontend simplification audit",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Comprehensive frontend audit with prioritized findings"
+  },
+  {
+    "id": "audit-agent-guardrails",
+    "title": "Audit agent guardrails",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Audits 40 days of agent usage logs"
+  },
+  {
+    "id": "lock-golden-user-paths",
+    "title": "Lock golden user paths",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Agent per golden path, formal specs, e2e, fuzzing, unskippable CI"
+  },
+  {
+    "id": "make-ci-20x-faster-summary",
+    "title": "Make CI 20× faster · summary",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Multi-step CI overhaul across runners, caches and test shards"
+  },
+  {
+    "id": "minimal-risk-based-tests",
+    "title": "Minimal risk-based tests",
+    "damage": 4,
+    "pucki": 4,
+    "model": 3,
+    "astra": 4,
+    "reason": "Prunes tests in batches with per-file records, repeated checks, and separate PRs"
+  },
+  {
+    "id": "add-the-rule-to-agents-md",
+    "title": "Add the rule to AGENTS.md",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Appends one line to AGENTS.md"
+  },
+  {
+    "id": "no-tautological-tests",
+    "title": "No tautological tests",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A one-line rule"
+  },
+  {
+    "id": "abstract-thinking",
+    "title": "Abstract thinking",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A one-line thinking nudge"
+  },
+  {
+    "id": "first-principles",
+    "title": "First principles",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A one-line thinking nudge"
+  },
+  {
+    "id": "architects-perspective",
+    "title": "Architect’s perspective",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A one-line thinking nudge"
+  },
+  {
+    "id": "parallelize-hot-paths",
+    "title": "Parallelize hot paths",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Deep scan of hot paths, fixing sequential async calls"
+  },
+  {
+    "id": "fetch-fewer-fields",
+    "title": "Fetch fewer fields",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Finds every whole-row query and narrows the selects"
+  },
+  {
+    "id": "avoid-repeated-url-parsing",
+    "title": "Avoid repeated URL parsing",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Removes unnecessary URL parsing"
+  },
+  {
+    "id": "reuse-regular-expressions",
+    "title": "Reuse regular expressions",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Hoists regexes to module level"
+  },
+  {
+    "id": "promote-hot-jsonb-keys",
+    "title": "Promote hot JSONB keys",
+    "damage": 3,
+    "pucki": 2,
+    "model": 3,
+    "astra": 3,
+    "reason": "Finds hot JSONB reads and migrates a key to a column"
+  },
+  {
+    "id": "run-a-six-phase-security-audit",
+    "title": "Run a six-phase security audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Full six-phase security audit across the repository"
+  },
+  {
+    "id": "two-stage-cleanup-and-refactor",
+    "title": "Two-stage cleanup and refactor",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Two-stage repo-wide refactor, tested on every platform"
+  },
+  {
+    "id": "raise-the-bar",
+    "title": "Raise the bar",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A tone modifier, no task of its own"
+  },
+  {
+    "id": "ask-clarifying-questions",
+    "title": "Ask clarifying questions",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Asks clarifying questions"
+  },
+  {
+    "id": "use-a-second-model-as-reviewer",
+    "title": "Use a second model as reviewer",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Second model reviews code, you vet its findings"
+  },
+  {
+    "id": "website-design-rules",
+    "title": "Website design rules",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of design rules"
+  },
+  {
+    "id": "write-for-a-human-reader",
+    "title": "Write for a human reader",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of writing rules"
+  },
+  {
+    "id": "accountable-engineering-owner",
+    "title": "Accountable engineering owner",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Inspects the whole setup, then ships a small set of fixes"
+  },
+  {
+    "id": "adversarial-bug-review-in-three-steps",
+    "title": "Adversarial bug review in three steps",
+    "damage": 5,
+    "pucki": 5,
+    "model": 4,
+    "astra": 5,
+    "reason": "Allows unlimited reviewers, double-checks findings, then tests and fixes verified bugs"
+  },
+  {
+    "id": "deep-test-audit-for-dead-code",
+    "title": "Deep test audit for dead code",
+    "damage": 4,
+    "pucki": 4,
+    "model": 3,
+    "astra": 4,
+    "reason": "Proves obsolescence across code and tests, removes dead paths, verifies coverage"
+  },
+  {
+    "id": "dynamic-workflow-examples",
+    "title": "Dynamic workflow examples",
+    "damage": 4,
+    "pucki": 3,
+    "model": 4,
+    "astra": 5,
+    "reason": "Workflows fan out agents; flaky-race hunt runs until resolved"
+  },
+  {
+    "id": "make-the-plan-agent-ergonomic",
+    "title": "Make the plan agent-ergonomic",
+    "damage": 3,
+    "pucki": 3,
+    "model": 2,
+    "astra": 3,
+    "reason": "Requires system-wide design reasoning and coordinated revisions across multiple planning documents"
+  },
+  {
+    "id": "benchmark-each-speedup",
+    "title": "Benchmark each speedup",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Fixes performance with benchmarks before and after each change"
+  },
+  {
+    "id": "fix-any-vibecoded-project",
+    "title": "Fix any vibecoded project",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Reads every transcript, exhaustive research, fresh agents, loops until perfect"
+  },
+  {
+    "id": "mine-review-comments-into-rules",
+    "title": "Mine review comments into rules",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Scans 50 PRs per repo and ranks reviewer feedback"
+  },
+  {
+    "id": "narrow-the-causes-then-log",
+    "title": "Narrow the causes, then log",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Brainstorms causes and adds logging before a fix"
+  },
+  {
+    "id": "no-bolted-on-features",
+    "title": "No bolted-on features",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A standing rule about clean architecture"
+  },
+  {
+    "id": "pesky-bug-workflow",
+    "title": "Pesky bug workflow",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Twenty causes, ten subagents each fixing in its own worktree"
+  },
+  {
+    "id": "qa-hunt-for-20-bugs",
+    "title": "QA hunt for 20 bugs",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Goal loop hunts until 20 bugs found across testboxes"
+  },
+  {
+    "id": "ralph-loop-to-shepherd-a-pr",
+    "title": "Ralph loop to shepherd a PR",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Ralph loop shepherds a PR until CI and reviewers pass"
+  },
+  {
+    "id": "read-only-simplification-audit",
+    "title": "Read-only simplification audit",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Coordinator runs read-only agents until every subsystem is audited"
+  },
+  {
+    "id": "refactor-pass-skill",
+    "title": "Refactor pass skill",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Refactor pass over recent changes, then build and test"
+  },
+  {
+    "id": "repo-audit-and-improvement-plan",
+    "title": "Repo audit and improvement plan",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Four-phase read-only audit and improvement plan"
+  },
+  {
+    "id": "describe-a-design-you-like",
+    "title": "Describe a design you like",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Describes a UI into a style spec"
+  },
+  {
+    "id": "restyle-the-app",
+    "title": "Restyle the app",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Restyles an entire app from a style guide"
+  },
+  {
+    "id": "small-targeted-refactor",
+    "title": "Small targeted refactor",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "One small refactor"
+  },
+  {
+    "id": "task-brief-for-an-engineer",
+    "title": "Task brief for an engineer",
+    "damage": 2,
+    "pucki": 2,
+    "model": 1,
+    "astra": 2,
+    "reason": "Clarifies conflicting requirements and writes one brief with concrete acceptance checks"
+  },
+  {
+    "id": "three-bug-hunting-sub-agents",
+    "title": "Three bug-hunting sub-agents",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Three subagents loop until none finds a bug"
+  },
+  {
+    "id": "turn-an-article-into-practices",
+    "title": "Turn an article into practices",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "Summarizes an article and updates AGENTS.md"
+  },
+  {
+    "id": "two-way-doors-swing-freely",
+    "title": "Two-way doors swing freely",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A standing rule about when to ask"
+  },
+  {
+    "id": "xqc-swarm-skill",
+    "title": "XQC-SWARM skill",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Swarm skill: subagents out the wazoo, coordinated by you"
+  },
+  {
+    "id": "pstack-nswf-prompt",
+    "title": "pstack NSWF prompt",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Mines history, adds lints, formal models and tests, PR per step"
+  }
+]

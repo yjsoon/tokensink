@@ -40,25 +40,34 @@ const day = 864e5
 const long = (iso) => new Date(iso).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
 function age(p) {
   const days = Math.max(1, Math.floor((Date.now() - Date.parse(p.publishedAt)) / day))
-  const text =
+  const [count, unit, word] =
     days < 14
-      ? `${days} d`
+      ? [days, 'd', 'day']
       : days < 61
-        ? `${Math.round(days / 7)} wk`
+        ? [Math.round(days / 7), 'wk', 'week']
         : days < 730
-          ? `${Math.round(days / 30.44)} mo`
-          : `${Math.round(days / 365.25)} yr`
+          ? [Math.round(days / 30.44), 'mo', 'month']
+          : [Math.round(days / 365.25), 'yr', 'year']
+  const freshness = days < 91 ? 'fresh' : days < 274 ? 'ageing' : 'old'
   const era = `${p.era.join(' / ')} were current`
   return {
-    text: (p.approximate ? '~' : '') + text,
-    freshness: days < 91 ? 'fresh' : days < 274 ? 'ageing' : 'old',
+    text: `${p.approximate ? '~' : ''}${count} ${unit}`,
+    freshness,
+    label: `Age: ${p.approximate ? 'about ' : ''}${count} ${word}${count === 1 ? '' : 's'}, ${freshness}`,
     def: p.approximate
       ? `Saved ${long(p.publishedAt)}; the post date is unknown. ${era} then.`
       : `Posted ${long(p.publishedAt)}, when ${era}.`,
   }
 }
 
-function card(p, id, { text, freshness, def }) {
+const levels = ['Light', 'Modest', 'Solid', 'Heavy', 'Wrecking']
+function damage({ level, pucki, model, astra, reason }) {
+  const word = levels[level - 1]
+  const def = `${word}, ${level} of 5. ${reason}.${pucki === model ? '' : ` Pucki ${pucki} · Opus ${model} · Astra ${astra}`}`
+  return `<span tabindex="0" class="damage d${level}" role="img" aria-label="Damage: ${word}, ${level} of 5" data-def="${escape(def)}"><span class="meter">${'<i></i>'.repeat(5)}</span>${word}</span>`
+}
+
+function card(p, id, { text, freshness, label, def }) {
   const sources = p.sources
     .map((s, i) =>
       s.startsWith('https://')
@@ -68,11 +77,12 @@ function card(p, id, { text, freshness, def }) {
     .join('')
   return `<article>
     <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}Copy</button>
-    <div class="category">${icons[categories[p.category]]}${p.category}<span tabindex="0" class="age ${freshness}" data-def="${escape(def)}">${text}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
+    <div class="category">${icons[categories[p.category]]}${p.category}${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
     <h3 id="title-${id}">${escape(p.title)}</h3>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
     <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}</span>${sources}</footer>
+    <div class="meta"><span tabindex="0" class="age ${freshness}" role="img" aria-label="${label}" data-def="${escape(def)}">${text}</span><span aria-hidden="true">·</span>${damage(p.damage)}</div>
   </article>`
 }
 
@@ -114,7 +124,7 @@ async function copy(button, text) {
 
 const all = 'All prompts'
 let category = all
-const view = { newest: false, hideOld: false }
+const view = { sort: null, hideOld: false, light: false }
 results.textContent = ''
 const entries = (glossary ? [] : prompts).map((p, id) => {
   const stamp = age(p)
@@ -145,6 +155,7 @@ const entries = (glossary ? [] : prompts).map((p, id) => {
     publishedAt: p.publishedAt,
     approximate: p.approximate,
     old: stamp.freshness === 'old',
+    damage: p.damage.level,
   }
 })
 const list = document.createElement('dl')
@@ -171,22 +182,28 @@ if (filters) {
     if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
   }
   $('#view').innerHTML =
-    `<button aria-pressed="false" data-name="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
-    <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>`
+    `<button aria-pressed="false" data-sort="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
+    <button aria-pressed="false" data-sort="damage">${icons.flame}Sort by damage</button>
+    <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>
+    <button aria-pressed="false" data-name="light">${icons.feather}Light only</button>`
+  // Approximate dates are only upper bounds, so they sort after every exact date.
+  const sorts = {
+    newest: (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt),
+    damage: (a, b) => b.damage - a.damage,
+  }
   $('#view').onclick = (e) => {
     const button = e.target.closest('button')
     if (!button) return
-    const name = button.dataset.name
-    view[name] = !view[name]
-    button.ariaPressed = view[name]
-    if (name === 'newest') {
-      // Approximate dates are only upper bounds, so they sort after every exact date.
-      const sorted = view.newest
-        ? entries.toSorted(
-            (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt),
-          )
-        : entries
+    const { name, sort } = button.dataset
+    if (sort) {
+      view.sort = view.sort === sort ? null : sort
+      for (const other of $('#view').querySelectorAll('[data-sort]'))
+        other.ariaPressed = String(other.dataset.sort === view.sort)
+      const sorted = view.sort ? entries.toSorted(sorts[view.sort]) : entries
       results.prepend(...sorted.map((entry) => entry.article))
+    } else {
+      view[name] = !view[name]
+      button.ariaPressed = String(view[name])
     }
     render()
   }
@@ -198,7 +215,8 @@ function render() {
   const query = search.value.trim().toLowerCase()
   const counts = Object.fromEntries(Object.keys(categories).map((name) => [name, 0]))
   for (const entry of entries) {
-    const match = entry.index.includes(query) && !(view.hideOld && entry.old)
+    const match =
+      entry.index.includes(query) && !(view.hideOld && entry.old) && !(view.light && entry.damage > 2)
     if (match) {
       counts[all]++
       counts[entry.category]++
@@ -248,7 +266,7 @@ function hideTerm() {
   tip.hidden = true
 }
 function showTerm(e) {
-  if (!e.target.matches('.term, .age')) return
+  if (!e.target.matches('.term, .age, .damage')) return
   if (e.type === 'mouseover' && activeTerm === document.activeElement) return
   hideTerm()
   activeTerm = e.target

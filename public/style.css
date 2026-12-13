@@ -239,12 +239,58 @@ aside h2 + div + h2 {
   padding: 0 8px;
   border-radius: 99px;
 }
-.age {
-  margin-left: 4px;
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.age,
+.damage {
   cursor: help;
+}
+.age {
   font-variant-numeric: tabular-nums;
 }
-.age:focus-visible {
+.damage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  line-height: 20px;
+  border-radius: 4px;
+}
+.damage * {
+  pointer-events: none;
+}
+.meter {
+  display: flex;
+  gap: 2px;
+}
+/* Filled segments keep 3:1 against white and the empty segments; the word carries the level too. */
+.meter i {
+  width: 6px;
+  height: 10px;
+  border-radius: 1.5px;
+  background: #f1e6e2;
+}
+.d1 i:nth-child(-n + 1),
+.d2 i:nth-child(-n + 2) {
+  background: var(--muted);
+}
+.d3 i:nth-child(-n + 3) {
+  background: var(--accent-dark);
+}
+.d4 i:nth-child(-n + 4) {
+  background: #d5392f;
+}
+.d5 i {
+  background: var(--accent);
+}
+.age:focus-visible,
+.damage:focus-visible {
   outline: 2px solid var(--accent-dark);
   outline-offset: 1px;
 }

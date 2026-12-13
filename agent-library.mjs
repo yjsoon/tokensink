@@ -1,15 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 
+export const slug = (title) =>
+  title.toLowerCase().replace(/’/g, '').replace(/×/g, 'x').replace(/\W+/g, '-').replace(/-$/, '')
+
 export function writeAgentLibrary(prompts) {
   mkdirSync('dist/prompts')
   const index = prompts.map((prompt) => {
     const { title, category, text, reference, author, coder, sources, localSource, label } = prompt
-    const slug = title.toLowerCase()
-      .replace(/’/g, '')
-      .replace(/×/g, 'x')
-      .replace(/\W+/g, '-')
-      .replace(/-$/, '')
-    const url = `/prompts/${slug}.txt`
+    const url = `/prompts/${slug(title)}.txt`
     const body = reference ? `${text}\n\n${reference}` : text
     writeFileSync(`dist${url}`, `${body}\n`, { flag: 'wx' })
     const line = text.replace(/\s+/g, ' ')

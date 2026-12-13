@@ -41,6 +41,23 @@ test('post dates are exact unless the note has no dated source, and not after th
   }
 })
 
+test('every card has a damage level, Pucki’s unchanged first pass and a short reason', () => {
+  const pucki = JSON.parse(readFileSync('seed/damage/pucki-ratings.json'))
+  assert.deepEqual(
+    prompts.map((p) => [p.title, p.damage.pucki]),
+    pucki.map((r) => [r.title, r.damage]),
+  )
+  for (const { title, damage } of prompts) {
+    const { level, pucki, model, astra } = damage
+    for (const n of [level, pucki, model]) assert.ok([1, 2, 3, 4, 5].includes(n), title)
+    assert.ok(damage.reason.split(' ').length <= 12, title)
+    // Agreed ratings stand; otherwise Astra breaks the tie and the median wins.
+    const median = pucki === model ? pucki : [pucki, model, astra].sort()[1]
+    assert.equal(astra === undefined, pucki === model, title)
+    assert.equal(level, median, title)
+  }
+})
+
 test('the model table is sourced and in release order', () => {
   for (const m of models) assert.match(m.source, /^https:\/\//, m.model)
   assert.deepEqual(models.map((m) => m.releasedAt), models.map((m) => m.releasedAt).sort())

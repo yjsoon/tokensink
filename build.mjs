@@ -1,6 +1,6 @@
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
-import { writeAgentLibrary } from './agent-library.mjs'
+import { slug, writeAgentLibrary } from './agent-library.mjs'
 import models from './models.json' with { type: 'json' }
 import terms from './terms.json' with { type: 'json' }
 
@@ -266,6 +266,20 @@ add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
 })
 add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
 
+// Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
+// Where they differ, Astra rated the card blind and the final level is the median of the three.
+const ratings = new Map(
+  JSON.parse(readFileSync('seed/damage/ratings.json', 'utf8')).map((r) => [r.id, r]),
+)
+for (const p of prompts) {
+  const rating = ratings.get(slug(p.title))
+  if (!rating) throw Error(`Rate ${p.title} in seed/damage/ratings.json`)
+  ratings.delete(slug(p.title))
+  const { damage: level, pucki, model, astra, reason } = rating
+  p.damage = { level, pucki, model, astra, reason }
+}
+if (ratings.size) throw Error(`Unused damage ratings: ${[...ratings.keys()]}`)
+
 rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
 writeFileSync(
@@ -288,6 +302,8 @@ for (const key of [
   'library',
   'arrow-down-wide-narrow',
   'eye-off',
+  'flame',
+  'feather',
 ]) {
   icons[key] = readFileSync(`node_modules/lucide-static/icons/${key}.svg`, 'utf8')
 }
