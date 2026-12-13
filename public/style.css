@@ -11,7 +11,6 @@
   /* https://logos.tk.sg/styles.css :root --accent. Darken for text on light surfaces. */
   --accent: #ef4035;
   --accent-dark: #b33128;
-  --line: #eadfdb;
   --muted: #685955;
   --paper: #fff8f5;
   --ink: #141414;
@@ -37,7 +36,6 @@ nav {
 }
 header {
   background: white;
-  border-bottom: 1px solid var(--line);
 }
 nav,
 a,
@@ -59,15 +57,11 @@ a {
 }
 nav a {
   height: 100%;
-  font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .brand {
   margin-right: auto;
-  font-weight: 850;
   color: var(--ink);
-  font-size: 23px;
-  letter-spacing: -1.1px;
   gap: 10px;
 }
 nav [aria-current] {
@@ -91,16 +85,33 @@ svg {
   position: relative;
   padding: 46px 0 26px;
 }
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
 h1 {
-  font-size: 46px;
+  font-size: clamp(1.75rem, 8vw, 2.875rem);
   line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -2.2px;
+  letter-spacing: -0.045em;
+}
+h2,
+.brand {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 10px 0 13px;
 }
 p {
   margin-top: 9px;
   color: var(--muted);
-  font-size: 17px;
+  text-wrap: balance;
 }
 .hero img {
   height: 118px;
@@ -108,20 +119,20 @@ p {
   right: 36px;
   bottom: 15px;
 }
-label,
 article,
 dl {
-  border: 1px solid var(--line);
   background: white;
   border-radius: 14px;
-  box-shadow: 0 2px 3px #521f2805;
+  padding: 25px 28px;
+  margin-bottom: 24px;
 }
 label {
   height: 54px;
   padding: 0 16px;
   gap: 12px;
   color: var(--muted);
-  border-color: #dbcac4;
+  background: white;
+  border: 1px solid #dbcac4;
   border-radius: 11px;
 }
 label svg {
@@ -143,6 +154,7 @@ input {
   width: 100%;
   outline: none;
   padding: 0;
+  text-overflow: ellipsis;
 }
 input::placeholder {
   color: var(--muted);
@@ -150,10 +162,9 @@ input::placeholder {
 }
 kbd {
   background: var(--paper);
-  border: 1px solid var(--line);
   padding: 1px 8px;
   border-radius: 5px;
-  font-size: 14px;
+  font: inherit;
 }
 .layout {
   display: grid;
@@ -166,15 +177,7 @@ aside {
   top: 24px;
   align-self: start;
 }
-h2,
-.category {
-  font-size: 12px;
-  letter-spacing: 1.25px;
-  font-weight: 750;
-  text-transform: uppercase;
-}
 h2 {
-  color: var(--muted);
   margin: 4px 12px 14px;
 }
 button,
@@ -187,15 +190,12 @@ summary {
   padding: 10px 12px;
   margin: 2px 0;
   gap: 12px;
-  font-size: 15px;
-  font-weight: 530;
-  color: #514341;
   border-radius: 8px;
 }
 small {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-  font-size: 13px;
+  font-size: inherit;
   color: var(--muted);
 }
 #filters button:hover,
@@ -206,9 +206,9 @@ small {
   background: #ffefea;
 }
 #filters button[aria-pressed='true'] {
-  background: #9a2c27;
+  background: #d5392f;
   color: white;
-  font-weight: 680;
+  font-weight: 500;
 }
 #view button[aria-pressed='true'] {
   background: #ffefea;
@@ -225,13 +225,9 @@ aside h2 + div + h2 {
   scroll-margin-top: 24px;
   overflow-wrap: anywhere;
 }
-article,
-dl {
-  padding: 25px 28px 21px;
-  margin-bottom: 20px;
-}
 .category {
-  letter-spacing: 0.85px;
+  min-height: calc(1lh + 14px);
+  flex-wrap: wrap;
 }
 .age,
 .label {
@@ -267,7 +263,7 @@ dl {
 }
 .label {
   background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px #eadfdb;
 }
 .category svg,
 .copy svg {
@@ -275,26 +271,21 @@ dl {
   height: 16px;
   stroke-width: 2;
 }
-h3 {
-  font-size: 23px;
-  line-height: 1.25;
-  letter-spacing: -0.7px;
-  margin: 10px 0 13px;
-  font-weight: 740;
-}
 .copy {
   float: right;
-  border: 1px solid #dbcac4;
+  background: var(--paper);
   border-radius: 8px;
-  font-weight: 620;
-  font-size: 14px;
+  font-weight: 500;
   padding: 7px 13px;
-  color: #423633;
-  box-shadow: 0 1px 2px #42202408;
+  margin-left: 12px;
+}
+article textarea {
+  width: 100%;
+  height: 8em;
+  font: inherit;
 }
 .text {
   white-space: pre-wrap;
-  color: #423633;
   line-height: 1.65;
 }
 .term {
@@ -307,18 +298,14 @@ h3 {
   background: var(--ink);
   color: white;
   padding: 11px 15px;
-  font-size: 14px;
   width: min(290px, 90vw);
   border-radius: 9px;
   pointer-events: none;
   box-shadow: 0 4px 20px #38121926;
 }
 footer {
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid var(--line);
+  margin-top: 24px;
   color: var(--muted);
-  font-size: 14px;
   flex-wrap: wrap;
 }
 footer span:first-child {
@@ -326,7 +313,7 @@ footer span:first-child {
 }
 footer a {
   gap: 3px;
-  font-weight: 600;
+  font-weight: 500;
 }
 footer svg {
   width: 15px;
@@ -347,21 +334,18 @@ dl div {
   gap: 20px;
   padding: 18px 0;
 }
-dl div + div {
-  border-top: 1px solid var(--line);
-}
 dt {
-  font-weight: 700;
+  font-weight: 500;
 }
 @media (max-width: 850px) {
   .layout {
     gap: 20px;
-    grid-template-columns: 200px minmax(0, 1fr);
   }
   .hero img {
     height: 104px;
     right: 10px;
   }
+  .hero h1,
   .hero p {
     max-width: 70%;
   }
@@ -369,17 +353,15 @@ dt {
 @media (max-width: 700px) {
   nav {
     height: 60px;
-    gap: 16px;
+    gap: 12px;
   }
   .brand {
-    font-size: 19px;
+    font-size: inherit;
+    letter-spacing: normal;
     gap: 6px;
   }
   .brand img {
     width: 26px;
-  }
-  nav a {
-    font-size: 14px;
   }
   nav svg,
   kbd,
@@ -392,13 +374,6 @@ dt {
   .hero img {
     height: min(24vw, 88px);
     bottom: 18px;
-  }
-  h1 {
-    font-size: clamp(26px, 8vw, 36px);
-    letter-spacing: -1.3px;
-  }
-  p {
-    font-size: 15px;
   }
   .layout {
     display: block;
@@ -420,7 +395,6 @@ dt {
     white-space: nowrap;
     gap: 7px;
     padding: 9px;
-    font-size: 14px;
   }
   #results {
     scroll-margin-top: 78px;
@@ -428,16 +402,6 @@ dt {
   article,
   dl {
     padding: 18px;
-  }
-  h3 {
-    font-size: 21px;
-    margin-top: 18px;
-  }
-  .text {
-    font-size: 15px;
-  }
-  footer {
-    font-size: 13px;
   }
   dl div {
     display: block;

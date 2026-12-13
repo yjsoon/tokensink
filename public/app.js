@@ -30,6 +30,7 @@ if (glossary) {
   document.title = 'Glossary · vocabmaxxer'
   $('h1').textContent = 'Glossary'
   $('.hero p').textContent = `${words.length} terms from the prompt library.`
+  search.ariaLabel = 'Search glossary'
   search.placeholder = 'Search terms and definitions…'
   $('aside').remove()
   $('.layout').classList.add('dictionary')
@@ -57,8 +58,7 @@ function age(p) {
   }
 }
 
-function card(p) {
-  const { text, freshness, def } = age(p)
+function card(p, id, { text, freshness, def }) {
   const sources = p.sources
     .map((s, i) =>
       s.startsWith('https://')
@@ -67,22 +67,62 @@ function card(p) {
     )
     .join('')
   return `<article>
-    <button class="copy" aria-live="polite">${icons.copy}Copy</button>
+    <button class="copy" id="copy-${id}" aria-labelledby="copy-${id} title-${id}" aria-live="polite">${icons.copy}Copy</button>
     <div class="category">${icons[categories[p.category]]}${p.category}<span tabindex="0" class="age ${freshness}" data-def="${escape(def)}">${text}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
-    <h3>${escape(p.title)}</h3>
+    <h3 id="title-${id}">${escape(p.title)}</h3>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
     <footer><span>${escape(p.author)}${p.coder ? ' · Coder’s wording' : ''}</span>${sources}</footer>
   </article>`
 }
 
-let category = 'All prompts'
+let copyAttempt
+function resetCopy() {
+  if (!copyAttempt) return
+  clearTimeout(copyAttempt.timer)
+  copyAttempt.button.innerHTML = icons.copy + 'Copy'
+  copyAttempt = null
+}
+async function copy(button, text) {
+  resetCopy()
+  const attempt = { button, focus: document.activeElement }
+  copyAttempt = attempt
+  try {
+    await navigator.clipboard.writeText(text)
+    if (attempt !== copyAttempt) return
+    button.innerHTML = icons.check + 'Copied'
+  } catch {
+    if (attempt !== copyAttempt || document.activeElement !== attempt.focus) return
+    const article = button.closest('article')
+    if (article.querySelector('details')) {
+      const field = document.createElement('textarea')
+      field.ariaLabel = 'Prompt and rules to copy'
+      field.readOnly = true
+      field.value = text
+      article.querySelector('h3').after(field)
+      field.onblur = () => field.remove()
+      field.focus()
+      field.select()
+      field.scrollTop = 0
+    } else {
+      getSelection().selectAllChildren(article.querySelector('.text'))
+    }
+    button.textContent = 'Copy manually'
+  }
+  attempt.timer = setTimeout(resetCopy, 1800)
+}
+
+const all = 'All prompts'
+let category = all
 const view = { newest: false, hideOld: false }
-const entries = prompts.map((p) => ({
-  ...p,
-  old: age(p).freshness === 'old',
-  html: card(p),
-  index: [
+results.textContent = ''
+const entries = (glossary ? [] : prompts).map((p, id) => {
+  const stamp = age(p)
+  results.insertAdjacentHTML('beforeend', card(p, id, stamp))
+  const article = results.lastElementChild
+  const button = article.querySelector('.copy')
+  button.onclick = () => copy(button, p.reference ? `${p.text}\n\n${p.reference}` : p.text)
+  const index = [
     p.title,
     p.text,
     p.category,
@@ -96,76 +136,101 @@ const entries = prompts.map((p) => ({
     p.coder ? 'Coder’s wording' : '',
   ]
     .join(' ')
-    .toLowerCase(),
-}))
-function render() {
-  tip.hidden = true
-  const query = search.value.trim().toLowerCase()
-  const matches = entries.filter((p) => p.index.includes(query) && !(view.hideOld && p.old))
-  // Approximate dates are only upper bounds, so they sort after every exact date.
-  if (view.newest)
-    matches.sort((a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt))
-  const group = (name) => matches.filter((p) => name === 'All prompts' || p.category === name)
-  if (!glossary) {
-    $('#filters').innerHTML = Object.entries(categories)
-      .map(
-        ([name, icon]) =>
-          `<button aria-pressed="${category === name}" data-name="${name}">${icons[icon]}${name}<small>${group(name).length}</small></button>`,
-      )
-      .join('')
+    .toLowerCase()
+  return {
+    article,
+    index,
+    category: p.category,
+    reference: p.reference?.toLowerCase(),
+    publishedAt: p.publishedAt,
+    approximate: p.approximate,
+    old: stamp.freshness === 'old',
   }
-  const definitions =
-    glossary || (query && category === 'All prompts')
-      ? words
-          .filter((w) => `${w} ${terms[w]}`.toLowerCase().includes(query))
-          .sort((a, b) => a.localeCompare(b))
-      : []
-  const visible = glossary ? [] : group(category)
-  const list = definitions.length
-    ? `<dl>${definitions.map((w) => `<div><dt>${w}</dt><dd>${escape(terms[w])}</dd></div>`).join('')}</dl>`
-    : ''
-  const cards = visible.map((p) => p.html).join('')
-  results.innerHTML =
-    (definitions.length > 3 ? cards + list : list + cards) ||
-    '<p>No matches. Try another search or category.</p>'
-  results.querySelectorAll('article').forEach((article, i) => {
-    const p = visible[i]
-    if (p.reference && query && p.reference.toLowerCase().includes(query))
-      article.querySelector('details').open = true
-    const button = article.querySelector('.copy')
-    let timer
-    button.onclick = async () => {
-      clearTimeout(timer)
-      try {
-        await navigator.clipboard.writeText(p.text)
-        button.innerHTML = icons.check + 'Copied'
-      } catch {
-        getSelection().selectAllChildren(article.querySelector('.text'))
-        button.textContent = 'Copy manually'
-      }
-      timer = setTimeout(() => (button.innerHTML = icons.copy + 'Copy'), 1800)
-    }
-  })
-}
-if (!glossary)
-  $('#filters').onclick = (e) => {
+})
+const list = document.createElement('dl')
+const definitions = words.toSorted((a, b) => a.localeCompare(b)).map((word) => {
+  const row = document.createElement('div')
+  row.innerHTML = `<dt>${escape(word)}</dt><dd>${escape(terms[word])}</dd>`
+  list.append(row)
+  return { row, index: `${word} ${terms[word]}`.toLowerCase() }
+})
+results.append(list)
+const empty = document.createElement('p')
+results.append(empty)
+const filters = $('#filters')
+if (filters) {
+  filters.innerHTML = Object.entries(categories)
+    .map(([name, icon]) => `<button data-name="${name}">${icons[icon]}${name}<small></small></button>`)
+    .join('')
+  filters.onclick = (e) => {
     const button = e.target.closest('button')
     if (!button) return
     category = button.dataset.name
     render()
-    $('#filters [aria-pressed=true]').focus({ preventScroll: true })
+    button.focus({ preventScroll: true })
     if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
   }
-if (!glossary) {
   $('#view').innerHTML =
     `<button aria-pressed="false" data-name="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
     <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>`
   $('#view').onclick = (e) => {
     const button = e.target.closest('button')
     if (!button) return
-    view[button.dataset.name] = !view[button.dataset.name]
-    button.ariaPressed = view[button.dataset.name]
+    const name = button.dataset.name
+    view[name] = !view[name]
+    button.ariaPressed = view[name]
+    if (name === 'newest') {
+      // Approximate dates are only upper bounds, so they sort after every exact date.
+      const sorted = view.newest
+        ? entries.toSorted(
+            (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt),
+          )
+        : entries
+      results.prepend(...sorted.map((entry) => entry.article))
+    }
     render()
+  }
+}
+
+function render() {
+  hideTerm()
+  resetCopy()
+  const query = search.value.trim().toLowerCase()
+  const counts = Object.fromEntries(Object.keys(categories).map((name) => [name, 0]))
+  for (const entry of entries) {
+    const match = entry.index.includes(query) && !(view.hideOld && entry.old)
+    if (match) {
+      counts[all]++
+      counts[entry.category]++
+    }
+    entry.article.toggleAttribute('hidden', !match || (category !== all && entry.category !== category))
+    if (entry.reference)
+      entry.article.querySelector('details').open = !!query && entry.reference.includes(query)
+  }
+  for (const button of filters?.children ?? []) {
+    const name = button.dataset.name
+    button.ariaPressed = String(name === category)
+    const count = button.querySelector('small')
+    if (count.textContent !== String(counts[name])) count.textContent = counts[name]
+  }
+  let total = 0
+  if (glossary || (query && category === all)) {
+    for (const { row, index } of definitions) {
+      const match = index.includes(query)
+      row.style.display = match ? '' : 'none'
+      if (match) total++
+    }
+  }
+  list.hidden = !total
+  if (total && total <= 3 && results.firstElementChild !== list) results.prepend(list)
+  if (!glossary && total > 3 && results.firstElementChild === list) empty.before(list)
+  empty.hidden = !!(total || counts[category])
+  if (!empty.hidden) {
+    empty.textContent = glossary
+      ? 'No matching terms. Try another search.'
+      : counts[all]
+        ? 'No prompts in this category match. Try All prompts.'
+        : 'No matches. Try another search.'
   }
 }
 search.oninput = render
@@ -174,18 +239,46 @@ document.onkeydown = (e) => {
     e.preventDefault()
     search.focus()
   }
-  if (e.key === 'Escape') tip.hidden = true
+  if (e.key === 'Escape') hideTerm()
+}
+let activeTerm
+function hideTerm() {
+  activeTerm?.removeAttribute('aria-describedby')
+  activeTerm = null
+  tip.hidden = true
 }
 function showTerm(e) {
   if (!e.target.matches('.term, .age')) return
+  if (e.type === 'mouseover' && activeTerm === document.activeElement) return
+  hideTerm()
+  activeTerm = e.target
+  activeTerm.setAttribute('aria-describedby', 'tip')
   tip.textContent = e.target.dataset.def
-  tip.hidden = false
-  const r = e.target.getBoundingClientRect()
+  positionTerm()
+}
+function positionTerm() {
+  const r = activeTerm.getBoundingClientRect()
+  tip.hidden = r.bottom <= 0 || r.top >= innerHeight
+  if (tip.hidden) return
   tip.style.left =
     Math.max(10, Math.min(innerWidth - tip.offsetWidth - 10, r.left + (r.width - tip.offsetWidth) / 2)) + 'px'
-  tip.style.top = (r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8) + 'px'
+  const top = r.top > tip.offsetHeight + 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8
+  tip.style.top = Math.max(4, Math.min(top, innerHeight - tip.offsetHeight - 4)) + 'px'
 }
 for (const event of ['mouseover', 'focusin', 'click']) document.addEventListener(event, showTerm)
-for (const event of ['mouseout', 'focusout', 'scroll'])
-  document.addEventListener(event, () => (tip.hidden = true))
+for (const event of ['mouseout', 'focusout'])
+  document.addEventListener(event, (e) => {
+    if (event === 'mouseout' && activeTerm === document.activeElement) return
+    if (e.target === activeTerm) hideTerm()
+  })
+document.addEventListener('pointerdown', (e) => {
+  if (e.target !== activeTerm) hideTerm()
+})
+function repositionTerm() {
+  if (!activeTerm) return
+  if (activeTerm === document.activeElement) positionTerm()
+  else hideTerm()
+}
+document.addEventListener('scroll', repositionTerm)
+window.addEventListener('resize', repositionTerm)
 render()

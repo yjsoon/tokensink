@@ -16,6 +16,7 @@ const categories = {
   'Lint & guardrails': 'shield-check',
 }
 const prompts = []
+const localFiles = new Map()
 const notes = readdirSync('seed/prompts')
 // Each card's era is the newest GPT, Opus and Gemini released on or before the post date.
 // models.json also lists Sonnet releases, which the era leaves out.
@@ -25,20 +26,57 @@ const era = (date) =>
   )
 // Notes without any date were saved by the time they were seeded into this repository.
 const seeded = '2026-12-13'
+
+function readNote(note) {
+  const raw = readFileSync(`seed/prompts/${note}`, 'utf8').replaceAll('\r\n', '\n')
+  const front = raw.match(/^---\n([\s\S]*?)\n---\n/)
+  const meta = front ? (parse(front[1]) ?? {}) : {}
+  const lines = raw.slice(front?.[0].length ?? 0).split('\n')
+  const prose = []
+  const blocks = []
+  const headings = []
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (line.startsWith('## ')) headings.push(i)
+    if (line.trimEnd() === '## Note (Coder)') break
+    if (!line.startsWith('```')) {
+      prose.push(line)
+      continue
+    }
+    const start = ++i
+    while (i < lines.length && lines[i].trimEnd() !== '```') i++
+    if (i === lines.length) throw Error(`Unclosed fence in ${note}`)
+    if (line.trimEnd() === '```') blocks.push(lines.slice(start, i).join('\n'))
+  }
+  function section(title) {
+    const index = headings.findIndex((i) => lines[i].trimEnd() === `## ${title}`)
+    if (index === -1) throw Error(`Missing ${title} in ${note}`)
+    return lines
+      .slice(headings[index] + 1, headings[index + 1])
+      .join('\n')
+      .trim()
+  }
+  return { meta, raw: prose.join('\n'), full: raw, blocks, section }
+}
+
 function add(
   prefix,
   category,
   titles,
-  { author, coder = [], extract, reference, sources: declared, published, label } = {},
+  { author, coder = [], extract, reference, heading, sources: declared, published, label } = {},
 ) {
-  const [note, ...others] = notes.filter((n) => n.startsWith(prefix))
-  if (!note || others.length) throw Error(`Prefix ${prefix} must match one note`)
-  const raw = readFileSync(`seed/prompts/${note}`, 'utf8').split('## Note (Coder)')[0]
-  const front = raw.match(/^---\n([\s\S]+?)\n---\n/)
-  const meta = front ? parse(front[1]) : {}
+  const matches = notes.filter((n) => n.endsWith('.md') && n.startsWith(prefix))
+  if (matches.length !== 1)
+    throw Error(`Expected one note starting with ${prefix}, found ${matches.length}`)
+  const [note] = matches
+  const { meta, raw, full, blocks: fenced, section } = readNote(note)
   const sources =
     declared ??
     [meta.sources ?? meta.source ?? raw.match(/^Source: (https:\/\/\S+)/m)?.[1] ?? 'Seed note'].flat()
+  if (!sources.length || sources.some((s) => typeof s !== 'string' || !s.trim())) {
+    throw Error(`Invalid sources in ${note}`)
+  }
+  const local = sources.filter((s) => !s.startsWith('https://'))
   // An X status ID encodes its post time: (id >> 22) + Twitter's epoch, in milliseconds.
   const status = sources[0].match(/^https:\/\/x\.com\/\w+\/status\/(\d+)/)?.[1]
   const publishedAt = status
@@ -47,17 +85,14 @@ function add(
       })
     : (published ?? String(meta.date ?? meta.saved ?? seeded))
   const approximate = !status && !published
-  // Pair all fences before filtering so a shell block's closing fence can't open a prompt.
-  const blocks = extract
-    ? extract(raw)
-    : [...raw.matchAll(/^```([^\n]*)\n([\s\S]*?)^```$/gm)]
-        .filter(([, language]) => !language.trim())
-        .map(([, , text]) => text.replace(/\n$/, ''))
+  const image = raw.match(/!\[\[attachments\/([\w-]+\.png)\]\]/)?.[1]
+  const blocks = heading ? [section(heading)] : (extract?.(raw, full) ?? fenced)
   if (blocks.length !== titles.length) throw Error(`Check prompt count in ${note}`)
   blocks.forEach((text, i) => {
+    if (!text.trim()) throw Error(`Empty prompt in ${note}`)
     const group = Array.isArray(category) ? category[i] : category
     if (!categories[group]) throw Error(group)
-    prompts.push({
+    const p = {
       note,
       category: group,
       title: titles[i],
@@ -70,8 +105,19 @@ function add(
       approximate,
       era: era(publishedAt),
       label,
-      reference: reference?.(raw),
-    })
+      reference: reference && section(reference),
+    }
+    if (local.length && image) {
+      p.localSource = `/${image}`
+      if (!localFiles.has(p.localSource)) {
+        localFiles.set(p.localSource, readFileSync(`seed/prompts/attachments/${image}`))
+      }
+    } else if (local.length) {
+      const slug = note.replace(/\.md$/, '').toLowerCase().replace(/\W+/g, '-')
+      p.localSource = `/${slug}${blocks.length > 1 ? `-${i + 1}` : ''}.txt`
+      localFiles.set(p.localSource, `${p.title}\n${p.author} · ${local.join(' · ')}\n\n${text}\n`)
+    }
+    prompts.push(p)
   })
 }
 
@@ -89,7 +135,10 @@ add(
     'Prove implicit invariants',
   ],
 )
-add('Launch', 'Parallel agents', ['Five first-time users'], { author: '@roundtablespace', coder: [0] })
+add('Launch', 'Parallel agents', ['Five first-time users'], {
+  author: '@roundtablespace',
+  coder: [0],
+})
 add(
   'Game dev',
   'Game dev',
@@ -132,11 +181,15 @@ add(
 )
 add('59 lint', 'Lint & guardrails', ['59 lint rules for coding agents'], {
   coder: [0],
-  reference: (raw) => raw.split('## Post')[1].split('## Prompt')[0].trim(),
+  reference: 'Post',
 })
 add('Adversarial unit', 'Testing', ['Adversarial unit test sweep'])
-add('Agent-text', 'Lint & guardrails', ['Agent-text audit and ablation eval'], { author: 'Lauren (@poteto)' })
-add('Anti-slop', 'Design & copy', ['Anti-slop design rules', 'Anti-slop rules, edited'], { coder: [1] })
+add('Agent-text', 'Lint & guardrails', ['Agent-text audit and ablation eval'], {
+  author: 'Lauren (@poteto)',
+})
+add('Anti-slop', 'Design & copy', ['Anti-slop design rules', 'Anti-slop rules, edited'], {
+  coder: [1],
+})
 add('Bombadil', 'Testing', ['Bombadil browser fuzzing'], { coder: [0] })
 add('Break-it', 'Parallel agents', ['Five parallel breakers'])
 add('Deeper', 'Workflow', ['Deeper, not bigger'])
@@ -149,10 +202,10 @@ add('Fix folksy', 'Design & copy', ['Fix folksy UI copy'])
 add('Frontend', 'Simplification', ['Frontend simplification audit'])
 add('Guardrail', 'Lint & guardrails', ['Audit agent guardrails'])
 add('Lock golden', 'Testing', ['Lock golden user paths'], {
-  extract: (raw) => [raw.split('## Prompt')[1].trim()],
+  heading: 'Prompt',
 })
 add('Make CI', 'Performance', ['Make CI 20× faster · summary'], {
-  extract: (raw) => [raw.split('## Summary')[1].trim()],
+  heading: 'Summary',
 })
 // First commit of the SKILL.md.
 add('Minimal', 'Testing', ['Minimal risk-based tests'], { published: '2026-11-06' })
@@ -210,7 +263,7 @@ add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
   sources: ['https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'],
   published: '2026-12-12',
   label: 'Tongue in cheek',
-  extract: (raw) => [raw.trimEnd()],
+  extract: (_, full) => [full.trimEnd()],
 })
 add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
 
@@ -220,19 +273,7 @@ writeFileSync(
   'dist/glossary.html',
   readFileSync('public/index.html', 'utf8').replace('/point-left.webp', '/handraise.webp'),
 )
-for (const p of prompts) {
-  if (p.sources[0].startsWith('https://')) continue
-  const image = readFileSync(`seed/prompts/${p.note}`, 'utf8').match(
-    /!\[\[attachments\/([\w-]+\.png)\]\]/,
-  )?.[1]
-  if (image) {
-    cpSync(`seed/prompts/attachments/${image}`, `dist/${image}`)
-    p.localSource = `/${image}`
-  } else {
-    p.localSource = `/${p.note.replace(/\.md$/, '').toLowerCase().replace(/\W+/g, '-')}.txt`
-    writeFileSync(`dist${p.localSource}`, `${p.title}\n${p.author} · ${p.sources[0]}\n\n${p.text}\n`)
-  }
-}
+for (const [path, content] of localFiles) writeFileSync(`dist${path}`, content)
 const font = 'node_modules/@fontsource-variable/dm-sans'
 cpSync(`${font}/files/dm-sans-latin-wght-normal.woff2`, 'dist/dm.woff2')
 cpSync(`${font}/LICENSE`, 'dist/font-license.txt')
