@@ -1,0 +1,569 @@
+[
+  {
+    "id": "find-implicit-state-machines",
+    "title": "Find implicit state machines",
+    "category": "Review",
+    "damage": 3,
+    "reason": "maps every state machine app-wide, then fixes bugs with regression tests"
+  },
+  {
+    "id": "delete-first-codebase-audit",
+    "title": "Delete-first codebase audit",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "whole-codebase audit, challenges assumptions, then makes the deletions"
+  },
+  {
+    "id": "make-it-100x-faster",
+    "title": "Make it 100× faster",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "open-ended optimisation; real depth depends on the agent"
+  },
+  {
+    "id": "cut-the-codebase-in-half",
+    "title": "Cut the codebase in half",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "repo-wide deletion that must keep every behaviour working"
+  },
+  {
+    "id": "turn-bugs-into-property-tests",
+    "title": "Turn bugs into property tests",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "mines whole bug history, writes a property test for each"
+  },
+  {
+    "id": "prove-implicit-invariants",
+    "title": "Prove implicit invariants",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "finds all invariants and formally proves each or finds counterexamples"
+  },
+  {
+    "id": "five-first-time-users",
+    "title": "Five first-time users",
+    "category": "Parallel agents",
+    "damage": 4,
+    "reason": "five first-time-user subagents driving live site and code, merged report"
+  },
+  {
+    "id": "build-five-versions",
+    "title": "Build five versions",
+    "category": "Game dev",
+    "damage": 5,
+    "reason": "a swarm builds five full game versions in parallel"
+  },
+  {
+    "id": "stress-test-the-map",
+    "title": "Stress-test the map",
+    "category": "Game dev",
+    "damage": 5,
+    "reason": "10,000-bot swarm looping until every bot passes"
+  },
+  {
+    "id": "find-dominant-strategies",
+    "title": "Find dominant strategies",
+    "category": "Game dev",
+    "damage": 5,
+    "reason": "swarm plays 1,000 matches to find every degenerate strategy"
+  },
+  {
+    "id": "prove-loot-invariants",
+    "title": "Prove loot invariants",
+    "category": "Game dev",
+    "damage": 4,
+    "reason": "effort-max search for every loot invariant, with proofs"
+  },
+  {
+    "id": "make-bugs-reproducible",
+    "title": "Make bugs reproducible",
+    "category": "Game dev",
+    "damage": 3,
+    "reason": "property test per known bug; scope is the existing bug list"
+  },
+  {
+    "id": "profile-at-120-fps",
+    "title": "Profile at 120 fps",
+    "category": "Game dev",
+    "damage": 4,
+    "reason": "stress profile until 120fps, then delete half the codebase"
+  },
+  {
+    "id": "verify-the-game",
+    "title": "Verify the game",
+    "category": "Game dev",
+    "damage": 2,
+    "reason": "boots the game and verifies it empirically, one pass"
+  },
+  {
+    "id": "game-feel-vocabulary",
+    "title": "Game-feel vocabulary",
+    "category": "Game dev",
+    "damage": 1,
+    "reason": "vocabulary list only; no task for the agent"
+  },
+  {
+    "id": "simplify-a-diff",
+    "title": "Simplify a diff",
+    "category": "Simplification",
+    "damage": 2,
+    "reason": "one simplification pass over a single diff"
+  },
+  {
+    "id": "incremental-commits",
+    "title": "Incremental commits",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "splits current work into reviewable commits"
+  },
+  {
+    "id": "api-and-documentation-pass",
+    "title": "API and documentation pass",
+    "category": "Review",
+    "damage": 2,
+    "reason": "docs and naming pass over one diff"
+  },
+  {
+    "id": "agent-handoff",
+    "title": "Agent handoff",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "writes one handoff markdown artifact"
+  },
+  {
+    "id": "unstick-old-threads",
+    "title": "Unstick old threads",
+    "category": "Workflow",
+    "damage": 3,
+    "reason": "reads recent threads, launches new Astra threads per stuck one"
+  },
+  {
+    "id": "refactor-bug-prone-areas",
+    "title": "Refactor bug-prone areas",
+    "category": "Simplification",
+    "damage": 3,
+    "reason": "mines team threads, then a deeper refactor with Astra"
+  },
+  {
+    "id": "telemetry-driven-jitter-fixes",
+    "title": "Telemetry-driven jitter fixes",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "adds telemetry, waits 12 hours, prepares fixes"
+  },
+  {
+    "id": "review-the-weeks-main-project",
+    "title": "Review the week’s main project",
+    "category": "Review",
+    "damage": 3,
+    "reason": "finds week's main project, reviews with Astra, drafts videos"
+  },
+  {
+    "id": "59-lint-rules-for-coding-agents",
+    "title": "59 lint rules for coding agents",
+    "category": "Lint & guardrails",
+    "damage": 4,
+    "reason": "mines review history, writes custom lints, fixes violations, wires CI"
+  },
+  {
+    "id": "adversarial-unit-test-sweep",
+    "title": "Adversarial unit test sweep",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "adversarial test sweep that repeats until the suite passes cleanly"
+  },
+  {
+    "id": "agent-text-audit-and-ablation-eval",
+    "title": "Agent-text audit and ablation eval",
+    "category": "Lint & guardrails",
+    "damage": 5,
+    "reason": "blinded ablation: 3 conditions x 3 full task replicates plus judge model"
+  },
+  {
+    "id": "anti-slop-design-rules",
+    "title": "Anti-slop design rules",
+    "category": "Design & copy",
+    "damage": 1,
+    "reason": "design constraints list; adds no work"
+  },
+  {
+    "id": "anti-slop-rules-edited",
+    "title": "Anti-slop rules, edited",
+    "category": "Design & copy",
+    "damage": 1,
+    "reason": "design constraints list; adds no work"
+  },
+  {
+    "id": "bombadil-browser-fuzzing",
+    "title": "Bombadil browser fuzzing",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "headless browser fuzzing, shrinking violations, fixes and regression tests"
+  },
+  {
+    "id": "five-parallel-breakers",
+    "title": "Five parallel breakers",
+    "category": "Parallel agents",
+    "damage": 4,
+    "reason": "five parallel breakers plus a lead, then fixes and re-runs"
+  },
+  {
+    "id": "deeper-not-bigger",
+    "title": "Deeper, not bigger",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "reflects on one task and rewrites the prompt"
+  },
+  {
+    "id": "combined-design-rules",
+    "title": "Combined design rules",
+    "category": "Design & copy",
+    "damage": 1,
+    "reason": "design constraints list; adds no work"
+  },
+  {
+    "id": "speed-up-page-loads-with-production-traces",
+    "title": "Speed up page loads with production traces",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "exhaustively optimises page loads using traces and prod checks"
+  },
+  {
+    "id": "fix-folksy-ui-copy",
+    "title": "Fix folksy UI copy",
+    "category": "Design & copy",
+    "damage": 2,
+    "reason": "one copy pass over the UI text"
+  },
+  {
+    "id": "frontend-simplification-audit",
+    "title": "Frontend simplification audit",
+    "category": "Simplification",
+    "damage": 3,
+    "reason": "comprehensive frontend audit with prioritised findings, audit only"
+  },
+  {
+    "id": "audit-agent-guardrails",
+    "title": "Audit agent guardrails",
+    "category": "Lint & guardrails",
+    "damage": 3,
+    "reason": "audits 40 days of agent usage for needless guardrails"
+  },
+  {
+    "id": "lock-golden-user-paths",
+    "title": "Lock golden user paths",
+    "category": "Testing",
+    "damage": 5,
+    "reason": "golden paths: per-path agents, TLA+ specs, fuzzing, lints, CI guards"
+  },
+  {
+    "id": "make-ci-20x-faster-summary",
+    "title": "Make CI 20× faster · summary",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "CI speedup checklist to apply; reference, several changes"
+  },
+  {
+    "id": "minimal-risk-based-tests",
+    "title": "Minimal risk-based tests",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "iterative test pruning in rounds, ledger per file, PR per round"
+  },
+  {
+    "id": "add-the-rule-to-agents-md",
+    "title": "Add the rule to AGENTS.md",
+    "category": "Lint & guardrails",
+    "damage": 1,
+    "reason": "appends one line to AGENTS.md"
+  },
+  {
+    "id": "no-tautological-tests",
+    "title": "No tautological tests",
+    "category": "Lint & guardrails",
+    "damage": 1,
+    "reason": "one-line standing rule"
+  },
+  {
+    "id": "abstract-thinking",
+    "title": "Abstract thinking",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "one-line thinking nudge"
+  },
+  {
+    "id": "first-principles",
+    "title": "First principles",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "one-line first-principles nudge"
+  },
+  {
+    "id": "architects-perspective",
+    "title": "Architect’s perspective",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "one-line question about the task"
+  },
+  {
+    "id": "parallelize-hot-paths",
+    "title": "Parallelize hot paths",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "deep scan of all hot paths, fixes sequential awaits"
+  },
+  {
+    "id": "fetch-fewer-fields",
+    "title": "Fetch fewer fields",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "finds every over-fetch across the codebase and narrows selects"
+  },
+  {
+    "id": "avoid-repeated-url-parsing",
+    "title": "Avoid repeated URL parsing",
+    "category": "Performance",
+    "damage": 2,
+    "reason": "removes unnecessary URL parsing, narrow pattern"
+  },
+  {
+    "id": "reuse-regular-expressions",
+    "title": "Reuse regular expressions",
+    "category": "Performance",
+    "damage": 2,
+    "reason": "hoists regexes to module level, narrow pattern"
+  },
+  {
+    "id": "promote-hot-jsonb-keys",
+    "title": "Promote hot JSONB keys",
+    "category": "Performance",
+    "damage": 2,
+    "reason": "finds hot jsonb key reads and promotes them"
+  },
+  {
+    "id": "run-a-six-phase-security-audit",
+    "title": "Run a six-phase security audit",
+    "category": "Review",
+    "damage": 4,
+    "reason": "full six-phase security audit of the repository"
+  },
+  {
+    "id": "two-stage-cleanup-and-refactor",
+    "title": "Two-stage cleanup and refactor",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "two-stage repo-wide cleanup, tests and builds on every platform"
+  },
+  {
+    "id": "raise-the-bar",
+    "title": "Raise the bar",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "motivational one-liner; little extra work"
+  },
+  {
+    "id": "ask-clarifying-questions",
+    "title": "Ask clarifying questions",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "asks questions until confident; conversational"
+  },
+  {
+    "id": "use-a-second-model-as-reviewer",
+    "title": "Use a second model as reviewer",
+    "category": "Review",
+    "damage": 3,
+    "reason": "second model hunts review findings, then own judgement"
+  },
+  {
+    "id": "website-design-rules",
+    "title": "Website design rules",
+    "category": "Design & copy",
+    "damage": 1,
+    "reason": "design rules list; adds no work"
+  },
+  {
+    "id": "write-for-a-human-reader",
+    "title": "Write for a human reader",
+    "category": "Design & copy",
+    "damage": 1,
+    "reason": "writing style rules; adds no work"
+  },
+  {
+    "id": "accountable-engineering-owner",
+    "title": "Accountable engineering owner",
+    "category": "Workflow",
+    "damage": 3,
+    "reason": "repo inspection, then small reviewable workflow improvements"
+  },
+  {
+    "id": "adversarial-bug-review-in-three-steps",
+    "title": "Adversarial bug review in three steps",
+    "category": "Review",
+    "damage": 5,
+    "reason": "as many subagents as wanted, looping until bugs run out, then fixes"
+  },
+  {
+    "id": "deep-test-audit-for-dead-code",
+    "title": "Deep test audit for dead code",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "deep test audit for dead code, subagents, proofs before removal"
+  },
+  {
+    "id": "dynamic-workflow-examples",
+    "title": "Dynamic workflow examples",
+    "category": "Parallel agents",
+    "damage": 3,
+    "reason": "four workflow examples; flaky-race one loops until a theory survives"
+  },
+  {
+    "id": "make-the-plan-agent-ergonomic",
+    "title": "Make the plan agent-ergonomic",
+    "category": "Workflow",
+    "damage": 3,
+    "reason": "deep rethink, then edits the design docs and plans"
+  },
+  {
+    "id": "benchmark-each-speedup",
+    "title": "Benchmark each speedup",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "app-wide speedups with benchmarks before and after each fix"
+  },
+  {
+    "id": "fix-any-vibecoded-project",
+    "title": "Fix any vibecoded project",
+    "category": "Simplification",
+    "damage": 5,
+    "reason": "reads all past transcripts, exhaustive research, rewrite, keeps going until perfect"
+  },
+  {
+    "id": "mine-review-comments-into-rules",
+    "title": "Mine review comments into rules",
+    "category": "Lint & guardrails",
+    "damage": 3,
+    "reason": "scans 50 PRs per repo for recurring review comments"
+  },
+  {
+    "id": "narrow-the-causes-then-log",
+    "title": "Narrow the causes, then log",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "lists likely causes, adds logs to validate"
+  },
+  {
+    "id": "no-bolted-on-features",
+    "title": "No bolted-on features",
+    "category": "Lint & guardrails",
+    "damage": 1,
+    "reason": "standing architecture rule"
+  },
+  {
+    "id": "pesky-bug-workflow",
+    "title": "Pesky bug workflow",
+    "category": "Parallel agents",
+    "damage": 5,
+    "reason": "20 causes, then up to 10 subagents each in its own worktree"
+  },
+  {
+    "id": "qa-hunt-for-20-bugs",
+    "title": "QA hunt for 20 bugs",
+    "category": "Testing",
+    "damage": 5,
+    "reason": "/goal QA hunt across every surface until 20 new bugs"
+  },
+  {
+    "id": "ralph-loop-to-shepherd-a-pr",
+    "title": "Ralph loop to shepherd a PR",
+    "category": "Workflow",
+    "damage": 5,
+    "reason": "Ralph loop shepherding a PR until comments, CI and conflicts clear"
+  },
+  {
+    "id": "read-only-simplification-audit",
+    "title": "Read-only simplification audit",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "entire-codebase audit, one read-only agent per subsystem, validated"
+  },
+  {
+    "id": "refactor-pass-skill",
+    "title": "Refactor pass skill",
+    "category": "Simplification",
+    "damage": 2,
+    "reason": "small refactor of recent changes, then build and tests"
+  },
+  {
+    "id": "repo-audit-and-improvement-plan",
+    "title": "Repo audit and improvement plan",
+    "category": "Review",
+    "damage": 3,
+    "reason": "four-phase repo audit and written plan, no code changes"
+  },
+  {
+    "id": "describe-a-design-you-like",
+    "title": "Describe a design you like",
+    "category": "Design & copy",
+    "damage": 2,
+    "reason": "writes a detailed style spec from one UI"
+  },
+  {
+    "id": "restyle-the-app",
+    "title": "Restyle the app",
+    "category": "Design & copy",
+    "damage": 3,
+    "reason": "restyles the entire app to a style guide"
+  },
+  {
+    "id": "small-targeted-refactor",
+    "title": "Small targeted refactor",
+    "category": "Simplification",
+    "damage": 2,
+    "reason": "finds and does one small targeted refactor"
+  },
+  {
+    "id": "task-brief-for-an-engineer",
+    "title": "Task brief for an engineer",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "clarifying questions, then writes one task brief"
+  },
+  {
+    "id": "three-bug-hunting-sub-agents",
+    "title": "Three bug-hunting sub-agents",
+    "category": "Parallel agents",
+    "damage": 5,
+    "reason": "three high-reasoning Opus subagents looping until none find bugs"
+  },
+  {
+    "id": "turn-an-article-into-practices",
+    "title": "Turn an article into practices",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "reads an article, lists practices, updates AGENTS.md"
+  },
+  {
+    "id": "two-way-doors-swing-freely",
+    "title": "Two-way doors swing freely",
+    "category": "Lint & guardrails",
+    "damage": 1,
+    "reason": "autonomy guideline; may reduce check-ins"
+  },
+  {
+    "id": "xqc-swarm-skill",
+    "title": "XQC-SWARM skill",
+    "category": "Parallel agents",
+    "damage": 5,
+    "reason": "swarm skill: subagents out the wazoo on demand"
+  },
+  {
+    "id": "pstack-nswf-prompt",
+    "title": "pstack NSWF prompt",
+    "category": "Lint & guardrails",
+    "damage": 4,
+    "reason": "history mining, architecture/type/lint/test guards, formal models, PR per step"
+  }
+]
