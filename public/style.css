@@ -181,7 +181,8 @@ button,
 summary {
   cursor: pointer;
 }
-#filters button {
+#filters button,
+#view button {
   width: 100%;
   padding: 10px 12px;
   margin: 2px 0;
@@ -198,6 +199,7 @@ small {
   color: var(--muted);
 }
 #filters button:hover,
+#view button:hover,
 .copy:hover,
 .term:hover,
 .term:focus {
@@ -207,6 +209,14 @@ small {
   background: #9a2c27;
   color: white;
   font-weight: 680;
+}
+#view button[aria-pressed='true'] {
+  background: #ffefea;
+  color: var(--accent-dark);
+  font-weight: 680;
+}
+aside h2 + div + h2 {
+  margin-top: 28px;
 }
 [aria-pressed='true'] small {
   color: inherit;
@@ -222,6 +232,38 @@ dl {
 }
 .category {
   letter-spacing: 0.85px;
+}
+.age,
+.label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 20px;
+  padding: 0 8px;
+  border-radius: 99px;
+}
+.age {
+  margin-left: 4px;
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+}
+.fresh {
+  color: #1d6b3c;
+  background: #e8f5ec;
+}
+.ageing {
+  color: #8a4600;
+  background: #fcf0dc;
+}
+.old,
+.label {
+  color: var(--muted);
+  background: #f4ecea;
+}
+.label {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .category svg,
 .copy svg {
@@ -361,13 +403,16 @@ dt {
   aside {
     position: static;
   }
-  #filters {
+  #filters,
+  #view {
     display: flex;
     overflow: auto;
     gap: 6px;
     padding-bottom: 12px;
   }
-  #filters button {
+  #filters button,
+  #view button {
+    width: auto;
     white-space: nowrap;
     gap: 7px;
     padding: 9px;

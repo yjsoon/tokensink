@@ -35,7 +35,30 @@ if (glossary) {
   $('.layout').classList.add('dictionary')
 }
 
+const day = 864e5
+const long = (iso) => new Date(iso).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
+function age(p) {
+  const days = Math.max(1, Math.floor((Date.now() - Date.parse(p.publishedAt)) / day))
+  const text =
+    days < 14
+      ? `${days} d`
+      : days < 61
+        ? `${Math.round(days / 7)} wk`
+        : days < 730
+          ? `${Math.round(days / 30.44)} mo`
+          : `${Math.round(days / 365.25)} yr`
+  const era = `${p.era.join(' / ')} were current`
+  return {
+    text: (p.approximate ? '~' : '') + text,
+    freshness: days < 91 ? 'fresh' : days < 274 ? 'ageing' : 'old',
+    def: p.approximate
+      ? `Saved ${long(p.publishedAt)}; the post date is unknown. ${era} then.`
+      : `Posted ${long(p.publishedAt)}, when ${era}.`,
+  }
+}
+
 function card(p) {
+  const { text, freshness, def } = age(p)
   const sources = p.sources
     .map((s, i) =>
       s.startsWith('https://')
@@ -45,7 +68,7 @@ function card(p) {
     .join('')
   return `<article>
     <button class="copy" aria-live="polite">${icons.copy}Copy</button>
-    <div class="category">${icons[categories[p.category]]}${p.category}</div>
+    <div class="category">${icons[categories[p.category]]}${p.category}<span tabindex="0" class="age ${freshness}" data-def="${escape(def)}">${text}</span>${p.label ? `<span class="label">${escape(p.label)}</span>` : ''}</div>
     <h3>${escape(p.title)}</h3>
     <div class="text">${annotate(p.text)}</div>
     ${p.reference ? `<details><summary>View the 59 rules</summary><div class="text">${annotate(p.reference)}</div></details>` : ''}
@@ -54,8 +77,10 @@ function card(p) {
 }
 
 let category = 'All prompts'
+const view = { newest: false, hideOld: false }
 const entries = prompts.map((p) => ({
   ...p,
+  old: age(p).freshness === 'old',
   html: card(p),
   index: [
     p.title,
@@ -65,7 +90,8 @@ const entries = prompts.map((p) => ({
     ...p.sources,
     p.note,
     p.tags,
-    p.date,
+    p.publishedAt,
+    p.label,
     p.reference,
     p.coder ? 'Coder’s wording' : '',
   ]
@@ -75,7 +101,8 @@ const entries = prompts.map((p) => ({
 function render() {
   tip.hidden = true
   const query = search.value.trim().toLowerCase()
-  const matches = entries.filter((p) => p.index.includes(query))
+  const matches = entries.filter((p) => p.index.includes(query) && !(view.hideOld && p.old))
+  if (view.newest) matches.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
   const group = (name) => matches.filter((p) => name === 'All prompts' || p.category === name)
   if (!glossary) {
     $('#filters').innerHTML = Object.entries(categories)
@@ -127,6 +154,18 @@ if (!glossary)
     $('#filters [aria-pressed=true]').focus({ preventScroll: true })
     if (results.getBoundingClientRect().top < 0) results.scrollIntoView({ block: 'start' })
   }
+if (!glossary) {
+  $('#view').innerHTML =
+    `<button aria-pressed="false" data-name="newest">${icons['arrow-down-wide-narrow']}Newest first</button>
+    <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>`
+  $('#view').onclick = (e) => {
+    const button = e.target.closest('button')
+    if (!button) return
+    view[button.dataset.name] = !view[button.dataset.name]
+    button.ariaPressed = view[button.dataset.name]
+    render()
+  }
+}
 search.oninput = render
 document.onkeydown = (e) => {
   if (e.key === '/' && e.target !== search && !e.metaKey && !e.ctrlKey) {
@@ -136,7 +175,7 @@ document.onkeydown = (e) => {
   if (e.key === 'Escape') tip.hidden = true
 }
 function showTerm(e) {
-  if (!e.target.matches('.term')) return
+  if (!e.target.matches('.term, .age')) return
   tip.textContent = e.target.dataset.def
   tip.hidden = false
   const r = e.target.getBoundingClientRect()

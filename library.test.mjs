@@ -5,6 +5,9 @@ import test from 'node:test'
 const notes = readdirSync('seed/prompts').filter((name) => name.endsWith('.md'))
 const seed = (name) => readFileSync(`seed/prompts/${name}`, 'utf8')
 const { prompts, terms } = JSON.parse(readFileSync('dist/library.json'))
+const models = JSON.parse(readFileSync('models.json'))
+// YJ supplied this source; the note is the SKILL.md itself.
+const xqc = 'https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'
 
 test('every entry has verbatim seed text and provenance', () => {
   for (const p of prompts) {
@@ -12,8 +15,32 @@ test('every entry has verbatim seed text and provenance', () => {
     assert.ok(p.text && raw.includes(p.text), p.title)
     assert.ok(p.author && p.sources.length, p.title)
     if (!p.sources[0].startsWith('https://')) assert.ok(readFileSync(`dist${p.localSource}`).length)
-    for (const link of p.sources) assert.ok(raw.includes(link) || link === 'Seed note', link)
+    for (const link of p.sources) assert.ok(raw.includes(link) || link === 'Seed note' || link === xqc, link)
   }
+})
+
+test('every seed note has at least one card', () => {
+  assert.deepEqual(notes.filter((name) => !prompts.some((p) => p.note === name)), [])
+})
+
+test('post dates are exact unless the note has no dated source, and never after the note was saved', () => {
+  const approximate = new Set(prompts.filter((p) => p.approximate).map((p) => p.note.split(/[ ,—]/)[0]))
+  assert.deepEqual(
+    [...approximate].sort(),
+    ['Adversarial', 'Bombadil', 'Break-it', 'Deeper', 'Exhaustive', 'Goated', 'Two-stage'],
+  )
+  for (const p of prompts) {
+    const dates = seed(p.note).match(/^(?:saved|date): (\S+)/gm) ?? []
+    const saved = dates.map((line) => line.split(' ')[1]).sort().at(-1)
+    assert.ok(!saved || p.publishedAt <= saved, `${p.title} ${p.publishedAt} > ${saved}`)
+    assert.match(p.publishedAt, /^20\d\d-\d\d-\d\d$/, p.title)
+    assert.ok(p.era.length >= 3, p.title)
+  }
+})
+
+test('the model table is sourced and in release order', () => {
+  for (const m of models) assert.match(m.source, /^https:\/\//, m.model)
+  assert.deepEqual(models.map((m) => m.releasedAt), models.map((m) => m.releasedAt).sort())
 })
 
 test('the Bombadil run prompt credits Coder for its wording', () => {
@@ -24,7 +51,7 @@ test('cards from fenced notes match complete prompt blocks, never commands or in
   for (const name of new Set(prompts.map((p) => p.note))) {
     const raw = seed(name).split('## Note (Coder)')[0]
     if (!raw.includes('```')) {
-      assert.match(name, /^(Game dev|Goated|Lock golden|Make CI|Performance hot-path)/)
+      assert.match(name, /^(Game dev|Goated|Lock golden|Make CI|Performance hot-path|XQC)/)
       continue
     }
     const expected = []

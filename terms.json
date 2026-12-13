@@ -63,5 +63,22 @@
   "diff": "A comparison that shows what changed between two versions of a file.",
   "end-to-end test": "A check that exercises a complete user flow across the connected parts of the system.",
   "context window": "The amount of input and output a model can work with at once.",
-  "idempotency key": "An identifier that lets a service recognize a repeated request and avoid doing the work twice."
+  "idempotency key": "An identifier that lets a service recognize a repeated request and avoid doing the work twice.",
+  "swarm": "Split a task across many parallel subagents, each with its own job and files, and coordinate their results yourself.",
+  "cook": "Go and implement it.",
+  "giga cook": "Short for “super mega ultra cook”: get the feature working, try the cases most likely to break it, fix what you find and check the result in use.",
+  "slop prompt": "A short, sloppy instruction that names the outcome and leaves the routine details to the agent.",
+  "Astra’d": "Do this part with an Astra model, such as GPT-6 Astra. Dictation often hears it as “Astrid”.",
+  "Ralph loop": "Feeding an agent the same prompt again and again until a stated completion condition holds. Named after Ralph Wiggum.",
+  "worktree": "An extra working copy of a Git repository on its own branch, so several agents can change code at once without clashing.",
+  "two-way door": "A decision that is cheap to reverse, so you can make it and move on.",
+  "one-way door": "A decision that is hard or impossible to undo, so it deserves a pause and a person’s approval.",
+  "/goal": "A slash command that gives the agent a standing objective to keep working toward across many steps, instead of a single request.",
+  "agent-ergonomic": "Easy for an agent to understand and operate: clear interfaces, readable state and fast feedback.",
+  "discriminated union": "A type with one variant per kind of thing and a field naming the kind, so invalid combinations can’t be written down.",
+  "god object": "A class or file that knows or does too much, so most changes have to touch it.",
+  "blast radius": "How much could break if a change goes wrong.",
+  "flake": "A test that passes and fails on the same code, usually because of timing or shared state.",
+  "dead code": "Code that never runs, or runs without anything using its result.",
+  "AGENTS.md": "A file of instructions that coding agents read before working in a repository."
 }
