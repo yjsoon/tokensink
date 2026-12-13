@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (81 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (84 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -70,26 +70,29 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (81 
 | 64 | mine-review-comments-into-rules | Mine review comments into rules | Lint & guardrails | 3 Solid | scans 50 PRs per repo for recurring review comments |
 | 65 | narrow-the-causes-then-log | Narrow the causes, then log | Workflow | 2 Modest | lists likely causes, adds logs to validate |
 | 66 | no-bolted-on-features | No bolted-on features | Lint & guardrails | 1 Light | standing architecture rule |
-| 67 | pesky-bug-workflow | Pesky bug workflow | Parallel agents | 5 Wrecking ball | 20 causes, then up to 10 subagents each in its own worktree |
-| 68 | qa-hunt-for-20-bugs | QA hunt for 20 bugs | Testing | 5 Wrecking ball | /goal QA hunt across every surface until 20 new bugs |
-| 69 | ralph-loop-to-shepherd-a-pr | Ralph loop to shepherd a PR | Workflow | 5 Wrecking ball | Ralph loop shepherding a PR until comments, CI and conflicts clear |
-| 70 | read-only-simplification-audit | Read-only simplification audit | Simplification | 4 Heavy | entire-codebase audit, one read-only agent per subsystem, validated |
-| 71 | refactor-pass-skill | Refactor pass skill | Simplification | 2 Modest | small refactor of recent changes, then build and tests |
-| 72 | repo-audit-and-improvement-plan | Repo audit and improvement plan | Review | 3 Solid | four-phase repo audit and written plan, no code changes |
-| 73 | describe-a-design-you-like | Describe a design you like | Design & copy | 2 Modest | writes a detailed style spec from one UI |
-| 74 | restyle-the-app | Restyle the app | Design & copy | 3 Solid | restyles the entire app to a style guide |
-| 75 | small-targeted-refactor | Small targeted refactor | Simplification | 2 Modest | finds and does one small targeted refactor |
-| 76 | task-brief-for-an-engineer | Task brief for an engineer | Workflow | 2 Modest | clarifying questions, then writes one task brief |
-| 77 | three-bug-hunting-sub-agents | Three bug-hunting sub-agents | Parallel agents | 5 Wrecking ball | three high-reasoning Opus subagents looping until none find bugs |
-| 78 | turn-an-article-into-practices | Turn an article into practices | Workflow | 2 Modest | reads an article, lists practices, updates AGENTS.md |
-| 79 | two-way-doors-swing-freely | Two-way doors swing freely | Lint & guardrails | 1 Light | autonomy guideline; may reduce check-ins |
-| 80 | xqc-swarm-skill | XQC-SWARM skill | Parallel agents | 5 Wrecking ball | swarm skill: subagents out the wazoo on demand |
-| 81 | pstack-nswf-prompt | pstack NSWF prompt | Lint & guardrails | 4 Heavy | history mining, architecture/type/lint/test guards, formal models, PR per step |
+| 67 | parallel-perf-swarm-goal | Parallel perf swarm goal | Performance | 5 Wrecking ball |  |
+| 68 | pesky-bug-workflow | Pesky bug workflow | Parallel agents | 5 Wrecking ball | 20 causes, then up to 10 subagents each in its own worktree |
+| 69 | qa-hunt-for-20-bugs | QA hunt for 20 bugs | Testing | 5 Wrecking ball | /goal QA hunt across every surface until 20 new bugs |
+| 70 | ralph-loop-to-shepherd-a-pr | Ralph loop to shepherd a PR | Workflow | 5 Wrecking ball | Ralph loop shepherding a PR until comments, CI and conflicts clear |
+| 71 | read-only-simplification-audit | Read-only simplification audit | Simplification | 4 Heavy | entire-codebase audit, one read-only agent per subsystem, validated |
+| 72 | refactor-pass-skill | Refactor pass skill | Simplification | 2 Modest | small refactor of recent changes, then build and tests |
+| 73 | repo-audit-and-improvement-plan | Repo audit and improvement plan | Review | 3 Solid | four-phase repo audit and written plan, no code changes |
+| 74 | describe-a-design-you-like | Describe a design you like | Design & copy | 2 Modest | writes a detailed style spec from one UI |
+| 75 | restyle-the-app | Restyle the app | Design & copy | 3 Solid | restyles the entire app to a style guide |
+| 76 | small-targeted-refactor | Small targeted refactor | Simplification | 2 Modest | finds and does one small targeted refactor |
+| 77 | task-brief-for-an-engineer | Task brief for an engineer | Workflow | 2 Modest | clarifying questions, then writes one task brief |
+| 78 | three-bug-hunting-sub-agents | Three bug-hunting sub-agents | Parallel agents | 5 Wrecking ball | three high-reasoning Opus subagents looping until none find bugs |
+| 79 | turn-an-article-into-practices | Turn an article into practices | Workflow | 2 Modest | reads an article, lists practices, updates AGENTS.md |
+| 80 | two-way-doors-swing-freely | Two-way doors swing freely | Lint & guardrails | 1 Light | autonomy guideline; may reduce check-ins |
+| 81 | xqc-swarm-skill | XQC-SWARM skill | Parallel agents | 5 Wrecking ball | swarm skill: subagents out the wazoo on demand |
+| 82 | pstack-nswf-prompt | pstack NSWF prompt | Lint & guardrails | 4 Heavy | history mining, architecture/type/lint/test guards, formal models, PR per step |
+| 83 | approval-first-repo-debloat | Approval-first repo debloat | Simplification | 4 Heavy | Six-phase audit with config checks, an approval gate, e2e tests, then hard cuts and a cold retest |
+| 84 | timezone-and-date-bug-audit | Timezone and date bug audit | Review | 4 Heavy | Repo-wide date audit that fixes storage to UTC and adds tests across timezones and DST |
 
 ## Distribution
 
 - 1 Light: 15
 - 2 Modest: 16
 - 3 Solid: 19
-- 4 Heavy: 19
-- 5 Wrecking ball: 12
+- 4 Heavy: 21
+- 5 Wrecking ball: 13

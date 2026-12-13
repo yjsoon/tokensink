@@ -578,5 +578,12 @@
     "category": "Simplification",
     "damage": 4,
     "reason": "Six-phase audit with config checks, an approval gate, e2e tests, then hard cuts and a cold retest"
+  },
+  {
+    "id": "timezone-and-date-bug-audit",
+    "title": "Timezone and date bug audit",
+    "category": "Review",
+    "damage": 4,
+    "reason": "Repo-wide date audit that fixes storage to UTC and adds tests across timezones and DST"
   }
 ]

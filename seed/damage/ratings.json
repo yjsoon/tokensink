@@ -682,5 +682,13 @@
     "pucki": 4,
     "model": 4,
     "reason": "Audits first, then adds e2e tests and makes hard cuts repo-wide"
+  },
+  {
+    "id": "timezone-and-date-bug-audit",
+    "title": "Timezone and date bug audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Audits every date site repo-wide, moves storage to UTC, tests across DST"
   }
 ]
