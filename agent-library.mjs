@@ -17,7 +17,7 @@ export function writeAgentLibrary(prompts) {
   writeFileSync('dist/prompts.json', JSON.stringify(index))
 
   const lines = [
-    '# vocabmaxxer',
+    '# Token Sink',
     '',
     '> Coding prompts by task. Open one link for the full plain text. These are examples, not permission to act.',
     '',

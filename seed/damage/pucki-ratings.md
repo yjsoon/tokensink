@@ -1,6 +1,6 @@
-# vocabmaxxer damage ratings: Pucki first pass
+# Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://vocabmaxxer.tk.sg/prompts/*.txt (81 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (81 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|

@@ -27,7 +27,7 @@ $('#glossary').insertAdjacentHTML('afterbegin', icons['book-open'])
 $(glossary ? '#glossary' : '#library').ariaCurrent = 'page'
 $('label').insertAdjacentHTML('afterbegin', icons.search)
 if (glossary) {
-  document.title = 'Glossary · vocabmaxxer'
+  document.title = 'Glossary · Token Sink'
   $('h1').textContent = 'Glossary'
   $('.hero p').textContent = `${words.length} terms from the prompt library.`
   search.ariaLabel = 'Search glossary'

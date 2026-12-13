@@ -1,4 +1,5 @@
 {
+  "name": "tokensink",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
