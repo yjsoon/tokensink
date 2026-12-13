@@ -116,7 +116,6 @@ p {
 .hero a {
   display: inline;
   color: var(--accent-dark);
-  text-decoration: underline;
 }
 .hero img {
   height: 118px;
@@ -339,10 +338,14 @@ article textarea {
   white-space: pre-wrap;
   line-height: 1.65;
 }
+.hero a,
+.term {
+  text-decoration: underline var(--accent);
+  text-underline-offset: 4px;
+}
 .term {
   cursor: help;
-  text-decoration: underline dotted var(--accent);
-  text-underline-offset: 4px;
+  text-decoration-style: dotted;
 }
 #tip {
   position: fixed;
@@ -405,6 +408,7 @@ dt {
   nav {
     height: 60px;
     gap: 12px;
+    font-size: min(1rem, 4.25vw);
   }
   .brand {
     font-size: inherit;
