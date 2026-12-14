@@ -187,13 +187,13 @@ add('Adversarial unit', 'Testing', ['Adversarial unit test sweep'])
 add('Agent-text', 'Lint & guardrails', ['Agent-text audit and ablation eval'], {
   author: 'Lauren (@poteto)',
 })
-add('Anti-slop', 'Design & copy', ['Anti-slop design rules', 'Anti-slop rules, edited'], {
+add('Anti-slop', 'AGENTS.md', ['Anti-slop design rules', 'Anti-slop rules, edited'], {
   coder: [1],
 })
 add('Bombadil', 'Testing', ['Bombadil browser fuzzing'], { coder: [0] })
 add('Break-it', 'Parallel agents', ['Five parallel breakers'])
 add('Deeper', 'Workflow', ['Deeper, not bigger'])
-add('Design rules', 'Design & copy', ['Combined design rules'], {
+add('Design rules', 'AGENTS.md', ['Combined design rules'], {
   author: 'Vox (@voxyz_ai) and Andrew (@amlinarev)',
   coder: [0],
 })
@@ -209,7 +209,11 @@ add('Make CI', 'Performance', ['Make CI 20× faster · summary'], {
 })
 // First commit of the SKILL.md.
 add('Minimal', 'Testing', ['Minimal risk-based tests'], { published: '2026-11-06' })
-add('No tautological', 'Lint & guardrails', ['Add the rule to AGENTS.md', 'No tautological tests'])
+add(
+  'No tautological',
+  ['Lint & guardrails', 'AGENTS.md'],
+  ['Add the rule to AGENTS.md', 'No tautological tests'],
+)
 add('One-line', 'Workflow', ['Abstract thinking', 'First principles', 'Architect’s perspective'])
 add(
   'Performance',
@@ -229,7 +233,7 @@ add('Security audit', 'Review', ['Run a six-phase security audit'])
 add('Two-stage', 'Simplification', ['Two-stage cleanup and refactor'])
 add('Unreasonable', 'Workflow', ['Raise the bar', 'Ask clarifying questions'])
 add('Use a second', 'Review', ['Use a second model as reviewer'])
-add('Website', 'Design & copy', ['Website design rules'], { author: 'Vox (@voxyz_ai)' })
+add('Website', 'AGENTS.md', ['Website design rules'], { author: 'Vox (@voxyz_ai)' })
 // arXiv v1 submission date.
 add('Why AI', 'Design & copy', ['Write for a human reader'], { coder: [0], published: '2026-10-21' })
 
@@ -243,7 +247,7 @@ add('Make this app', 'Performance', ['Benchmark each speedup'])
 add('Master prompt', 'Simplification', ['Fix any vibecoded project'])
 add('Mine review', 'Lint & guardrails', ['Mine review comments into rules'])
 add('Narrow', 'Workflow', ['Narrow the causes, then log'])
-add('No bolted', 'Lint & guardrails', ['No bolted-on features'])
+add('No bolted', 'AGENTS.md', ['No bolted-on features'])
 add('Parallel perf', 'Performance', ['Parallel perf swarm goal'])
 add('Pesky', 'Parallel agents', ['Pesky bug workflow'])
 add('QA hunt', 'Testing', ['QA hunt for 20 bugs'])
@@ -257,7 +261,7 @@ add('Small targeted', 'Simplification', ['Small targeted refactor'])
 add('Task brief', 'Workflow', ['Task brief for an engineer'])
 add('Three sub-agents', 'Parallel agents', ['Three bug-hunting sub-agents'])
 add('Turn an article', 'Workflow', ['Turn an article into practices'])
-add('Two-way', 'Lint & guardrails', ['Two-way doors swing freely'])
+add('Two-way', 'AGENTS.md', ['Two-way doors swing freely'])
 // The whole note is the SKILL.md; its source and first commit date come from the repository.
 add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
   author: 'malonehedges (@malonehedges)',

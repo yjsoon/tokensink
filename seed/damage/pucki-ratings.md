@@ -30,12 +30,12 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 
 | 24 | 59-lint-rules-for-coding-agents | 59 lint rules for coding agents | Lint & guardrails | 4 Heavy | mines review history, writes custom lints, fixes violations, wires CI |
 | 25 | adversarial-unit-test-sweep | Adversarial unit test sweep | Testing | 4 Heavy | adversarial test sweep that repeats until the suite passes cleanly |
 | 26 | agent-text-audit-and-ablation-eval | Agent-text audit and ablation eval | Lint & guardrails | 5 Wrecking ball | blinded ablation: 3 conditions x 3 full task replicates plus judge model |
-| 27 | anti-slop-design-rules | Anti-slop design rules | Design & copy | 1 Light | design constraints list; adds no work |
-| 28 | anti-slop-rules-edited | Anti-slop rules, edited | Design & copy | 1 Light | design constraints list; adds no work |
+| 27 | anti-slop-design-rules | Anti-slop design rules | AGENTS.md | 1 Light | design constraints list; adds no work |
+| 28 | anti-slop-rules-edited | Anti-slop rules, edited | AGENTS.md | 1 Light | design constraints list; adds no work |
 | 29 | bombadil-browser-fuzzing | Bombadil browser fuzzing | Testing | 4 Heavy | headless browser fuzzing, shrinking violations, fixes and regression tests |
 | 30 | five-parallel-breakers | Five parallel breakers | Parallel agents | 4 Heavy | five parallel breakers plus a lead, then fixes and re-runs |
 | 31 | deeper-not-bigger | Deeper, not bigger | Workflow | 2 Modest | reflects on one task and rewrites the prompt |
-| 32 | combined-design-rules | Combined design rules | Design & copy | 1 Light | design constraints list; adds no work |
+| 32 | combined-design-rules | Combined design rules | AGENTS.md | 1 Light | design constraints list; adds no work |
 | 33 | speed-up-page-loads-with-production-traces | Speed up page loads with production traces | Performance | 4 Heavy | exhaustively optimises page loads using traces and prod checks |
 | 34 | fix-folksy-ui-copy | Fix folksy UI copy | Design & copy | 2 Modest | one copy pass over the UI text |
 | 35 | frontend-simplification-audit | Frontend simplification audit | Simplification | 3 Solid | comprehensive frontend audit with prioritised findings, audit only |
@@ -44,7 +44,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 
 | 38 | make-ci-20x-faster-summary | Make CI 20× faster · summary | Performance | 3 Solid | CI speedup checklist to apply; reference, several changes |
 | 39 | minimal-risk-based-tests | Minimal risk-based tests | Testing | 4 Heavy | iterative test pruning in rounds, ledger per file, PR per round |
 | 40 | add-the-rule-to-agents-md | Add the rule to AGENTS.md | Lint & guardrails | 1 Light | appends one line to AGENTS.md |
-| 41 | no-tautological-tests | No tautological tests | Lint & guardrails | 1 Light | one-line standing rule |
+| 41 | no-tautological-tests | No tautological tests | AGENTS.md | 1 Light | one-line standing rule |
 | 42 | abstract-thinking | Abstract thinking | Workflow | 1 Light | one-line thinking nudge |
 | 43 | first-principles | First principles | Workflow | 1 Light | one-line first-principles nudge |
 | 44 | architects-perspective | Architect’s perspective | Workflow | 1 Light | one-line question about the task |
@@ -58,7 +58,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 
 | 52 | raise-the-bar | Raise the bar | Workflow | 1 Light | motivational one-liner; little extra work |
 | 53 | ask-clarifying-questions | Ask clarifying questions | Workflow | 1 Light | asks questions until confident; conversational |
 | 54 | use-a-second-model-as-reviewer | Use a second model as reviewer | Review | 3 Solid | second model hunts review findings, then own judgement |
-| 55 | website-design-rules | Website design rules | Design & copy | 1 Light | design rules list; adds no work |
+| 55 | website-design-rules | Website design rules | AGENTS.md | 1 Light | design rules list; adds no work |
 | 56 | write-for-a-human-reader | Write for a human reader | Design & copy | 1 Light | writing style rules; adds no work |
 | 57 | accountable-engineering-owner | Accountable engineering owner | Workflow | 3 Solid | repo inspection, then small reviewable workflow improvements |
 | 58 | adversarial-bug-review-in-three-steps | Adversarial bug review in three steps | Review | 5 Wrecking ball | as many subagents as wanted, looping until bugs run out, then fixes |
@@ -69,7 +69,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 
 | 63 | fix-any-vibecoded-project | Fix any vibecoded project | Simplification | 5 Wrecking ball | reads all past transcripts, exhaustive research, rewrite, keeps going until perfect |
 | 64 | mine-review-comments-into-rules | Mine review comments into rules | Lint & guardrails | 3 Solid | scans 50 PRs per repo for recurring review comments |
 | 65 | narrow-the-causes-then-log | Narrow the causes, then log | Workflow | 2 Modest | lists likely causes, adds logs to validate |
-| 66 | no-bolted-on-features | No bolted-on features | Lint & guardrails | 1 Light | standing architecture rule |
+| 66 | no-bolted-on-features | No bolted-on features | AGENTS.md | 1 Light | standing architecture rule |
 | 67 | parallel-perf-swarm-goal | Parallel perf swarm goal | Performance | 5 Wrecking ball |  |
 | 68 | pesky-bug-workflow | Pesky bug workflow | Parallel agents | 5 Wrecking ball | 20 causes, then up to 10 subagents each in its own worktree |
 | 69 | qa-hunt-for-20-bugs | QA hunt for 20 bugs | Testing | 5 Wrecking ball | /goal QA hunt across every surface until 20 new bugs |
@@ -83,7 +83,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 
 | 77 | task-brief-for-an-engineer | Task brief for an engineer | Workflow | 2 Modest | clarifying questions, then writes one task brief |
 | 78 | three-bug-hunting-sub-agents | Three bug-hunting sub-agents | Parallel agents | 5 Wrecking ball | three high-reasoning Opus subagents looping until none find bugs |
 | 79 | turn-an-article-into-practices | Turn an article into practices | Workflow | 2 Modest | reads an article, lists practices, updates AGENTS.md |
-| 80 | two-way-doors-swing-freely | Two-way doors swing freely | Lint & guardrails | 1 Light | autonomy guideline; may reduce check-ins |
+| 80 | two-way-doors-swing-freely | Two-way doors swing freely | AGENTS.md | 1 Light | autonomy guideline; may reduce check-ins |
 | 81 | xqc-swarm-skill | XQC-SWARM skill | Parallel agents | 5 Wrecking ball | swarm skill: subagents out the wazoo on demand |
 | 82 | pstack-nswf-prompt | pstack NSWF prompt | Lint & guardrails | 4 Heavy | history mining, architecture/type/lint/test guards, formal models, PR per step |
 | 83 | approval-first-repo-debloat | Approval-first repo debloat | Simplification | 4 Heavy | Six-phase audit with config checks, an approval gate, e2e tests, then hard cuts and a cold retest |

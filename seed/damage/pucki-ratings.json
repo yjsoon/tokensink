@@ -184,14 +184,14 @@
   {
     "id": "anti-slop-design-rules",
     "title": "Anti-slop design rules",
-    "category": "Design & copy",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "design constraints list; adds no work"
   },
   {
     "id": "anti-slop-rules-edited",
     "title": "Anti-slop rules, edited",
-    "category": "Design & copy",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "design constraints list; adds no work"
   },
@@ -219,7 +219,7 @@
   {
     "id": "combined-design-rules",
     "title": "Combined design rules",
-    "category": "Design & copy",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "design constraints list; adds no work"
   },
@@ -282,7 +282,7 @@
   {
     "id": "no-tautological-tests",
     "title": "No tautological tests",
-    "category": "Lint & guardrails",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "one-line standing rule"
   },
@@ -380,7 +380,7 @@
   {
     "id": "website-design-rules",
     "title": "Website design rules",
-    "category": "Design & copy",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "design rules list; adds no work"
   },
@@ -457,7 +457,7 @@
   {
     "id": "no-bolted-on-features",
     "title": "No bolted-on features",
-    "category": "Lint & guardrails",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "standing architecture rule"
   },
@@ -554,7 +554,7 @@
   {
     "id": "two-way-doors-swing-freely",
     "title": "Two-way doors swing freely",
-    "category": "Lint & guardrails",
+    "category": "AGENTS.md",
     "damage": 1,
     "reason": "autonomy guideline; may reduce check-ins"
   },
