@@ -83,5 +83,7 @@
   "AGENTS.md": "A file of instructions that coding agents read before working in a repository.",
   "UTC": "Coordinated Universal Time is the world’s reference clock. It never shifts for daylight saving, so programs often store times in UTC and convert them to local time only for display.",
   "DST": "Daylight saving time moves local clocks forward an hour in spring and back in autumn, so some days have 23 or 25 hours.",
-  "TZ": "An environment variable that tells a program which time zone to use, such as Asia/Singapore."
+  "TZ": "An environment variable that tells a program which time zone to use, such as Asia/Singapore.",
+  "micro-interaction": "A small response to one user action, such as a button that dips when pressed or a switch that slides when tapped.",
+  "kerning": "The space between pairs of letters. Negative kerning pulls letters closer together than the font designer set them."
 }

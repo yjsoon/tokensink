@@ -15,6 +15,7 @@ const categories = {
   'Game dev': 'gamepad-2',
   Workflow: 'workflow',
   'Lint & guardrails': 'shield-check',
+  'AGENTS.md': 'file-text',
 }
 const prompts = []
 const localFiles = new Map()
@@ -268,6 +269,7 @@ add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
 add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
 add('Approval-first', 'Simplification', ['Approval-first repo debloat'])
 add('Timezone', 'Review', ['Timezone and date bug audit'])
+add('Global AGENTS', 'AGENTS.md', ['Global AGENTS.md for design-first UX'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

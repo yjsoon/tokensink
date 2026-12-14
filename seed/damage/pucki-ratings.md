@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (84 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (85 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -88,11 +88,12 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (84 
 | 82 | pstack-nswf-prompt | pstack NSWF prompt | Lint & guardrails | 4 Heavy | history mining, architecture/type/lint/test guards, formal models, PR per step |
 | 83 | approval-first-repo-debloat | Approval-first repo debloat | Simplification | 4 Heavy | Six-phase audit with config checks, an approval gate, e2e tests, then hard cuts and a cold retest |
 | 84 | timezone-and-date-bug-audit | Timezone and date bug audit | Review | 4 Heavy | Repo-wide date audit that fixes storage to UTC and adds tests across timezones and DST |
+| 85 | global-agents-md-for-design-first-ux | Global AGENTS.md for design-first UX | AGENTS.md | 2 Modest | Standing global rule read every run; adds prototype and review rounds only for UX changes |
 
 ## Distribution
 
 - 1 Light: 15
-- 2 Modest: 16
+- 2 Modest: 17
 - 3 Solid: 19
 - 4 Heavy: 21
 - 5 Wrecking ball: 13

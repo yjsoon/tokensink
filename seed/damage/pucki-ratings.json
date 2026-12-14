@@ -585,5 +585,12 @@
     "category": "Review",
     "damage": 4,
     "reason": "Repo-wide date audit that fixes storage to UTC and adds tests across timezones and DST"
+  },
+  {
+    "id": "global-agents-md-for-design-first-ux",
+    "title": "Global AGENTS.md for design-first UX",
+    "category": "AGENTS.md",
+    "damage": 2,
+    "reason": "Standing global rule read every run; adds prototype and review rounds only for UX changes"
   }
 ]

@@ -690,5 +690,14 @@
     "pucki": 4,
     "model": 4,
     "reason": "Audits every date site repo-wide, moves storage to UTC, tests across DST"
+  },
+  {
+    "id": "global-agents-md-for-design-first-ux",
+    "title": "Global AGENTS.md for design-first UX",
+    "damage": 3,
+    "pucki": 2,
+    "model": 3,
+    "astra": 3,
+    "reason": "Every UX change first builds 1–3 interactive prototypes and images"
   }
 ]
