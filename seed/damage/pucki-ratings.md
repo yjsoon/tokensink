@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (87 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (90 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -91,11 +91,14 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (87 
 | 85 | global-agents-md-for-design-first-ux | Global AGENTS.md for design-first UX | AGENTS.md | 2 Modest | Standing global rule read every run; adds prototype and review rounds only for UX changes |
 | 86 | hidden-10x-speedup | Hidden 10x speedup | Performance | 3 Solid | Open-ended hunt for a claimed 10x runtime speedup across the whole project |
 | 87 | prove-it-end-to-end | Prove it end to end | Testing | 4 Heavy | Builds a full end-to-end verification harness, proves the change, documents it in AGENTS |
+| 88 | ui-audit-for-computer-use-agents | UI audit for computer-use agents | Design & copy | 3 Solid | App-wide UI audit and fixes for computer-use agents, one pass |
+| 89 | agent-friendly-command-palette | Agent-friendly command palette | Design & copy | 3 Solid | Reworks one component, the command palette, so every major action is searchable |
+| 90 | macos-accessibility-tree-audit | macOS accessibility tree audit | Design & copy | 4 Heavy | Inspects the native macOS accessibility tree and fixes names, actions and states app-wide |
 
 ## Distribution
 
 - 1 Light: 15
 - 2 Modest: 17
-- 3 Solid: 20
-- 4 Heavy: 22
+- 3 Solid: 22
+- 4 Heavy: 23
 - 5 Wrecking ball: 13

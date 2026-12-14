@@ -715,5 +715,29 @@
     "pucki": 4,
     "model": 4,
     "reason": "Builds e2e tooling, services and browser checks to prove one change"
+  },
+  {
+    "id": "ui-audit-for-computer-use-agents",
+    "title": "UI audit for computer-use agents",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "App-wide UI fixes for computer-use agents: labels, menus, layout shifts"
+  },
+  {
+    "id": "agent-friendly-command-palette",
+    "title": "Agent-friendly command palette",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Reworks one component so every major action is searchable"
+  },
+  {
+    "id": "macos-accessibility-tree-audit",
+    "title": "macOS accessibility tree audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Runs native macOS build, inspects accessibility tree, fixes app-wide"
   }
 ]

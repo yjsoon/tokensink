@@ -606,5 +606,26 @@
     "category": "Testing",
     "damage": 4,
     "reason": "Builds a full end-to-end verification harness, proves the change, documents it in AGENTS"
+  },
+  {
+    "id": "ui-audit-for-computer-use-agents",
+    "title": "UI audit for computer-use agents",
+    "category": "Design & copy",
+    "damage": 3,
+    "reason": "App-wide UI audit and fixes for computer-use agents, one pass"
+  },
+  {
+    "id": "agent-friendly-command-palette",
+    "title": "Agent-friendly command palette",
+    "category": "Design & copy",
+    "damage": 3,
+    "reason": "Reworks one component, the command palette, so every major action is searchable"
+  },
+  {
+    "id": "macos-accessibility-tree-audit",
+    "title": "macOS accessibility tree audit",
+    "category": "Design & copy",
+    "damage": 4,
+    "reason": "Inspects the native macOS accessibility tree and fixes names, actions and states app-wide"
   }
 ]
