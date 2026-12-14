@@ -707,5 +707,13 @@
     "pucki": 3,
     "model": 3,
     "reason": "Open-ended whole-runtime hunt for a claimed 10x speedup, no loop"
+  },
+  {
+    "id": "prove-it-end-to-end",
+    "title": "Prove it end to end",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Builds e2e tooling, services and browser checks to prove one change"
   }
 ]

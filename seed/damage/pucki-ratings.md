@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (86 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (87 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -90,11 +90,12 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (86 
 | 84 | timezone-and-date-bug-audit | Timezone and date bug audit | Review | 4 Heavy | Repo-wide date audit that fixes storage to UTC and adds tests across timezones and DST |
 | 85 | global-agents-md-for-design-first-ux | Global AGENTS.md for design-first UX | AGENTS.md | 2 Modest | Standing global rule read every run; adds prototype and review rounds only for UX changes |
 | 86 | hidden-10x-speedup | Hidden 10x speedup | Performance | 3 Solid | Open-ended hunt for a claimed 10x runtime speedup across the whole project |
+| 87 | prove-it-end-to-end | Prove it end to end | Testing | 4 Heavy | Builds a full end-to-end verification harness, proves the change, documents it in AGENTS |
 
 ## Distribution
 
 - 1 Light: 15
 - 2 Modest: 17
 - 3 Solid: 20
-- 4 Heavy: 21
+- 4 Heavy: 22
 - 5 Wrecking ball: 13

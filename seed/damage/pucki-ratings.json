@@ -599,5 +599,12 @@
     "category": "Performance",
     "damage": 3,
     "reason": "Open-ended hunt for a claimed 10x runtime speedup across the whole project"
+  },
+  {
+    "id": "prove-it-end-to-end",
+    "title": "Prove it end to end",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "Builds a full end-to-end verification harness, proves the change, documents it in AGENTS"
   }
 ]
