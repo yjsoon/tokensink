@@ -592,5 +592,12 @@
     "category": "AGENTS.md",
     "damage": 2,
     "reason": "Standing global rule read every run; adds prototype and review rounds only for UX changes"
+  },
+  {
+    "id": "hidden-10x-speedup",
+    "title": "Hidden 10x speedup",
+    "category": "Performance",
+    "damage": 3,
+    "reason": "Open-ended hunt for a claimed 10x runtime speedup across the whole project"
   }
 ]

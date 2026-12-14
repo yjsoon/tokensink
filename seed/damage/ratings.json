@@ -699,5 +699,13 @@
     "model": 3,
     "astra": 3,
     "reason": "Every UX change first builds 1–3 interactive prototypes and images"
+  },
+  {
+    "id": "hidden-10x-speedup",
+    "title": "Hidden 10x speedup",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Open-ended whole-runtime hunt for a claimed 10x speedup, no loop"
   }
 ]
