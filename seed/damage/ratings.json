@@ -739,5 +739,14 @@
     "pucki": 4,
     "model": 4,
     "reason": "Runs native macOS build, inspects accessibility tree, fixes app-wide"
+  },
+  {
+    "id": "reinvent-the-sdlc-for-coding-agents",
+    "title": "Reinvent the SDLC for coding agents",
+    "damage": 3,
+    "pucki": 4,
+    "model": 3,
+    "astra": 3,
+    "reason": "Repo-wide audit across five areas, ending in a plan that waits"
   }
 ]

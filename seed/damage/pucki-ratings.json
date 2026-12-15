@@ -627,5 +627,12 @@
     "category": "Design & copy",
     "damage": 4,
     "reason": "Inspects the native macOS accessibility tree and fixes names, actions and states app-wide"
+  },
+  {
+    "id": "reinvent-the-sdlc-for-coding-agents",
+    "title": "Reinvent the SDLC for coding agents",
+    "category": "Lint & guardrails",
+    "damage": 4,
+    "reason": "Repo-wide audit of code, history, CI and agent rules across five areas, plus verification design and a plan"
   }
 ]
