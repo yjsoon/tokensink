@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (91 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -95,10 +95,11 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (91 
 | 89 | agent-friendly-command-palette | Agent-friendly command palette | Design & copy | 3 Solid | Reworks one component, the command palette, so every major action is searchable |
 | 90 | macos-accessibility-tree-audit | macOS accessibility tree audit | Design & copy | 4 Heavy | Inspects the native macOS accessibility tree and fixes names, actions and states app-wide |
 | 91 | reinvent-the-sdlc-for-coding-agents | Reinvent the SDLC for coding agents | Lint & guardrails | 4 Heavy | Repo-wide audit of code, history, CI and agent rules across five areas, plus verification design and a plan |
+| 92 | unslop-design-rules | Unslop design rules | AGENTS.md | 1 Light | A list of design rules |
 
 ## Distribution
 
-- 1 Light: 15
+- 1 Light: 16
 - 2 Modest: 17
 - 3 Solid: 22
 - 4 Heavy: 24

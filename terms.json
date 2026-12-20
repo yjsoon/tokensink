@@ -63,6 +63,7 @@
   "jsonb": "PostgreSQL stores JSON data in a binary format so it can search individual fields, such as a customer’s city, without reading the original text each time.",
   "memoization": "A program saves the result of a calculation. The next time it gets the same inputs, it reuses the answer instead of doing the calculation again.",
   "layout thrashing": "When code repeatedly changes a page and measures the result, the browser has to work out where everything fits after each change. This can make scrolling jerky.",
+  "layout shift": "Content on a page jumps after it appears, for example when an image loads late and pushes the text below it down while you read.",
   "optimistic update": "An app shows a change before the server confirms it. For example, a heart lights up as soon as you tap it, even while the app is still saving your like.",
   "race condition": "A bug that depends on which of two overlapping tasks happens first. For example, two buyers might both get the last seat if both check availability before either booking goes through.",
   "subagent": "An AI assistant that takes on part of a larger task for another AI assistant. One might look up sources while the other writes a report.",
@@ -96,5 +97,6 @@
   "TZ": "An environment variable that tells a program which time zone to use, such as Asia/Singapore.",
   "micro-interaction": "A small response to one user action, such as a button that dips when pressed or a switch that slides when tapped.",
   "kerning": "The space between pairs of letters. Negative kerning pulls letters closer together than the font designer set them.",
+  "eyebrow text": "A short label in small type above a heading, such as “FEATURES” above “Ship faster”.",
   "cracked": "Slang for exceptionally skilled, as in “a cracked engineer”."
 }

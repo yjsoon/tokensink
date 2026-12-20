@@ -748,5 +748,14 @@
     "model": 3,
     "astra": 3,
     "reason": "Repo-wide audit across five areas, ending in a plan that waits"
+  },
+  {
+    "id": "unslop-design-rules",
+    "title": "Unslop design rules",
+    "damage": 1,
+    "pucki": 1,
+    "model": 2,
+    "astra": 1,
+    "reason": "Standing design rules; adds little work on its own"
   }
 ]

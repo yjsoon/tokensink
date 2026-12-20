@@ -634,5 +634,12 @@
     "category": "Lint & guardrails",
     "damage": 4,
     "reason": "Repo-wide audit of code, history, CI and agent rules across five areas, plus verification design and a plan"
+  },
+  {
+    "id": "unslop-design-rules",
+    "title": "Unslop design rules",
+    "category": "AGENTS.md",
+    "damage": 1,
+    "reason": "A list of design rules"
   }
 ]
