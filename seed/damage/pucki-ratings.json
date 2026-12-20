@@ -233,7 +233,7 @@
   {
     "id": "fix-folksy-ui-copy",
     "title": "Fix folksy UI copy",
-    "category": "Design & copy",
+    "category": "Writing",
     "damage": 2,
     "reason": "one copy pass over the UI text"
   },
@@ -387,7 +387,7 @@
   {
     "id": "write-for-a-human-reader",
     "title": "Write for a human reader",
-    "category": "Design & copy",
+    "category": "Writing",
     "damage": 1,
     "reason": "writing style rules; adds no work"
   },
@@ -512,14 +512,14 @@
   {
     "id": "describe-a-design-you-like",
     "title": "Describe a design you like",
-    "category": "Design & copy",
+    "category": "Design",
     "damage": 2,
     "reason": "writes a detailed style spec from one UI"
   },
   {
     "id": "restyle-the-app",
     "title": "Restyle the app",
-    "category": "Design & copy",
+    "category": "Design",
     "damage": 3,
     "reason": "restyles the entire app to a style guide"
   },
@@ -610,21 +610,21 @@
   {
     "id": "ui-audit-for-computer-use-agents",
     "title": "UI audit for computer-use agents",
-    "category": "Design & copy",
+    "category": "Design",
     "damage": 3,
     "reason": "App-wide UI audit and fixes for computer-use agents, one pass"
   },
   {
     "id": "agent-friendly-command-palette",
     "title": "Agent-friendly command palette",
-    "category": "Design & copy",
+    "category": "Design",
     "damage": 3,
     "reason": "Reworks one component, the command palette, so every major action is searchable"
   },
   {
     "id": "macos-accessibility-tree-audit",
     "title": "macOS accessibility tree audit",
-    "category": "Design & copy",
+    "category": "Design",
     "damage": 4,
     "reason": "Inspects the native macOS accessibility tree and fixes names, actions and states app-wide"
   },
@@ -641,5 +641,12 @@
     "category": "AGENTS.md",
     "damage": 1,
     "reason": "A list of design rules"
+  },
+  {
+    "id": "human-copy-rules",
+    "title": "Human copy rules",
+    "category": "Writing",
+    "damage": 1,
+    "reason": "A list of writing rules"
   }
 ]

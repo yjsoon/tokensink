@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (93 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -37,7 +37,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 
 | 31 | deeper-not-bigger | Deeper, not bigger | Workflow | 2 Modest | reflects on one task and rewrites the prompt |
 | 32 | combined-design-rules | Combined design rules | AGENTS.md | 1 Light | design constraints list; adds no work |
 | 33 | speed-up-page-loads-with-production-traces | Speed up page loads with production traces | Performance | 4 Heavy | exhaustively optimises page loads using traces and prod checks |
-| 34 | fix-folksy-ui-copy | Fix folksy UI copy | Design & copy | 2 Modest | one copy pass over the UI text |
+| 34 | fix-folksy-ui-copy | Fix folksy UI copy | Writing | 2 Modest | one copy pass over the UI text |
 | 35 | frontend-simplification-audit | Frontend simplification audit | Simplification | 3 Solid | comprehensive frontend audit with prioritised findings, audit only |
 | 36 | audit-agent-guardrails | Audit agent guardrails | Lint & guardrails | 3 Solid | audits 40 days of agent usage for needless guardrails |
 | 37 | lock-golden-user-paths | Lock golden user paths | Testing | 5 Wrecking ball | golden paths: per-path agents, TLA+ specs, fuzzing, lints, CI guards |
@@ -59,7 +59,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 
 | 53 | ask-clarifying-questions | Ask clarifying questions | Workflow | 1 Light | asks questions until confident; conversational |
 | 54 | use-a-second-model-as-reviewer | Use a second model as reviewer | Review | 3 Solid | second model hunts review findings, then own judgement |
 | 55 | website-design-rules | Website design rules | AGENTS.md | 1 Light | design rules list; adds no work |
-| 56 | write-for-a-human-reader | Write for a human reader | Design & copy | 1 Light | writing style rules; adds no work |
+| 56 | write-for-a-human-reader | Write for a human reader | Writing | 1 Light | writing style rules; adds no work |
 | 57 | accountable-engineering-owner | Accountable engineering owner | Workflow | 3 Solid | repo inspection, then small reviewable workflow improvements |
 | 58 | adversarial-bug-review-in-three-steps | Adversarial bug review in three steps | Review | 5 Wrecking ball | as many subagents as wanted, looping until bugs run out, then fixes |
 | 59 | deep-test-audit-for-dead-code | Deep test audit for dead code | Simplification | 4 Heavy | deep test audit for dead code, subagents, proofs before removal |
@@ -77,8 +77,8 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 
 | 71 | read-only-simplification-audit | Read-only simplification audit | Simplification | 4 Heavy | entire-codebase audit, one read-only agent per subsystem, validated |
 | 72 | refactor-pass-skill | Refactor pass skill | Simplification | 2 Modest | small refactor of recent changes, then build and tests |
 | 73 | repo-audit-and-improvement-plan | Repo audit and improvement plan | Review | 3 Solid | four-phase repo audit and written plan, no code changes |
-| 74 | describe-a-design-you-like | Describe a design you like | Design & copy | 2 Modest | writes a detailed style spec from one UI |
-| 75 | restyle-the-app | Restyle the app | Design & copy | 3 Solid | restyles the entire app to a style guide |
+| 74 | describe-a-design-you-like | Describe a design you like | Design | 2 Modest | writes a detailed style spec from one UI |
+| 75 | restyle-the-app | Restyle the app | Design | 3 Solid | restyles the entire app to a style guide |
 | 76 | small-targeted-refactor | Small targeted refactor | Simplification | 2 Modest | finds and does one small targeted refactor |
 | 77 | task-brief-for-an-engineer | Task brief for an engineer | Workflow | 2 Modest | clarifying questions, then writes one task brief |
 | 78 | three-bug-hunting-sub-agents | Three bug-hunting sub-agents | Parallel agents | 5 Wrecking ball | three high-reasoning Opus subagents looping until none find bugs |
@@ -91,15 +91,16 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (92 
 | 85 | global-agents-md-for-design-first-ux | Global AGENTS.md for design-first UX | AGENTS.md | 2 Modest | Standing global rule read every run; adds prototype and review rounds only for UX changes |
 | 86 | hidden-10x-speedup | Hidden 10x speedup | Performance | 3 Solid | Open-ended hunt for a claimed 10x runtime speedup across the whole project |
 | 87 | prove-it-end-to-end | Prove it end to end | Testing | 4 Heavy | Builds a full end-to-end verification harness, proves the change, documents it in AGENTS |
-| 88 | ui-audit-for-computer-use-agents | UI audit for computer-use agents | Design & copy | 3 Solid | App-wide UI audit and fixes for computer-use agents, one pass |
-| 89 | agent-friendly-command-palette | Agent-friendly command palette | Design & copy | 3 Solid | Reworks one component, the command palette, so every major action is searchable |
-| 90 | macos-accessibility-tree-audit | macOS accessibility tree audit | Design & copy | 4 Heavy | Inspects the native macOS accessibility tree and fixes names, actions and states app-wide |
+| 88 | ui-audit-for-computer-use-agents | UI audit for computer-use agents | Design | 3 Solid | App-wide UI audit and fixes for computer-use agents, one pass |
+| 89 | agent-friendly-command-palette | Agent-friendly command palette | Design | 3 Solid | Reworks one component, the command palette, so every major action is searchable |
+| 90 | macos-accessibility-tree-audit | macOS accessibility tree audit | Design | 4 Heavy | Inspects the native macOS accessibility tree and fixes names, actions and states app-wide |
 | 91 | reinvent-the-sdlc-for-coding-agents | Reinvent the SDLC for coding agents | Lint & guardrails | 4 Heavy | Repo-wide audit of code, history, CI and agent rules across five areas, plus verification design and a plan |
 | 92 | unslop-design-rules | Unslop design rules | AGENTS.md | 1 Light | A list of design rules |
+| 93 | human-copy-rules | Human copy rules | Writing | 1 Light | A list of writing rules |
 
 ## Distribution
 
-- 1 Light: 16
+- 1 Light: 17
 - 2 Modest: 17
 - 3 Solid: 22
 - 4 Heavy: 24

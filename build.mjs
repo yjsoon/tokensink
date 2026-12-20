@@ -9,7 +9,8 @@ const categories = {
   Review: 'scan-search',
   Simplification: 'eraser',
   Testing: 'flask-conical',
-  'Design & copy': 'palette',
+  Design: 'palette',
+  Writing: 'pen-line',
   Performance: 'gauge',
   'Parallel agents': 'network',
   'Game dev': 'gamepad-2',
@@ -198,7 +199,7 @@ add('Design rules', 'AGENTS.md', ['Combined design rules'], {
   coder: [0],
 })
 add('Exhaustive', 'Performance', ['Speed up page loads with production traces'])
-add('Fix folksy', 'Design & copy', ['Fix folksy UI copy'])
+add('Fix folksy', 'Writing', ['Fix folksy UI copy'])
 add('Frontend', 'Simplification', ['Frontend simplification audit'])
 add('Guardrail', 'Lint & guardrails', ['Audit agent guardrails'])
 add('Lock golden', 'Testing', ['Lock golden user paths'], {
@@ -235,7 +236,7 @@ add('Unreasonable', 'Workflow', ['Raise the bar', 'Ask clarifying questions'])
 add('Use a second', 'Review', ['Use a second model as reviewer'])
 add('Website', 'AGENTS.md', ['Website design rules'], { author: 'Vox (@voxyz_ai)' })
 // arXiv v1 submission date.
-add('Why AI', 'Design & copy', ['Write for a human reader'], { coder: [0], published: '2026-10-21' })
+add('Why AI', 'Writing', ['Write for a human reader'], { coder: [0], published: '2026-10-21' })
 
 add('Accountable', 'Workflow', ['Accountable engineering owner'])
 add('Adversarial bug', 'Review', ['Adversarial bug review in three steps'])
@@ -256,7 +257,7 @@ add('Ralph', 'Workflow', ['Ralph loop to shepherd a PR'])
 add('Read-only', 'Simplification', ['Read-only simplification audit'], { published: '2026-08-14' })
 add('Refactor pass', 'Simplification', ['Refactor pass skill'])
 add('Repo audit', 'Review', ['Repo audit and improvement plan'])
-add('Restyle', 'Design & copy', ['Describe a design you like', 'Restyle the app'])
+add('Restyle', 'Design', ['Describe a design you like', 'Restyle the app'])
 add('Small targeted', 'Simplification', ['Small targeted refactor'])
 add('Task brief', 'Workflow', ['Task brief for an engineer'])
 add('Three sub-agents', 'Parallel agents', ['Three bug-hunting sub-agents'])
@@ -276,11 +277,12 @@ add('Timezone', 'Review', ['Timezone and date bug audit'])
 add('Global AGENTS', 'AGENTS.md', ['Global AGENTS.md for design-first UX'])
 add('Hidden', 'Performance', ['Hidden 10x speedup'])
 add('Prove it', 'Testing', ['Prove it end to end'])
-add('UI audit', 'Design & copy', ['UI audit for computer-use agents'])
-add('Agent-friendly', 'Design & copy', ['Agent-friendly command palette'])
-add('macOS accessibility', 'Design & copy', ['macOS accessibility tree audit'])
+add('UI audit', 'Design', ['UI audit for computer-use agents'])
+add('Agent-friendly', 'Design', ['Agent-friendly command palette'])
+add('macOS accessibility', 'Design', ['macOS accessibility tree audit'])
 add('Reinvent the SDLC', 'Lint & guardrails', ['Reinvent the SDLC for coding agents'])
 add('Unslop', 'AGENTS.md', ['Unslop design rules'])
+add('Human copy', 'Writing', ['Human copy rules'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

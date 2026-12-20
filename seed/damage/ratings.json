@@ -757,5 +757,13 @@
     "model": 2,
     "astra": 1,
     "reason": "Standing design rules; adds little work on its own"
+  },
+  {
+    "id": "human-copy-rules",
+    "title": "Human copy rules",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "A list of writing rules"
   }
 ]
