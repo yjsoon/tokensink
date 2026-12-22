@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (93 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (94 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -97,6 +97,7 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (93 
 | 91 | reinvent-the-sdlc-for-coding-agents | Reinvent the SDLC for coding agents | Lint & guardrails | 4 Heavy | Repo-wide audit of code, history, CI and agent rules across five areas, plus verification design and a plan |
 | 92 | unslop-design-rules | Unslop design rules | AGENTS.md | 1 Light | A list of design rules |
 | 93 | human-copy-rules | Human copy rules | Writing | 1 Light | A list of writing rules |
+| 94 | find-every-attack-vector | Find every attack vector | Review | 5 Wrecking ball | Open-ended hunt for weaknesses that writes its own follow-up prompt and runs to completion on an unlimited token budget |
 
 ## Distribution
 
@@ -104,4 +105,4 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (93 
 - 2 Modest: 17
 - 3 Solid: 22
 - 4 Heavy: 24
-- 5 Wrecking ball: 13
+- 5 Wrecking ball: 14

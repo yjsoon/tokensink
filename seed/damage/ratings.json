@@ -765,5 +765,13 @@
     "pucki": 1,
     "model": 1,
     "reason": "A list of writing rules"
+  },
+  {
+    "id": "find-every-attack-vector",
+    "title": "Find every attack vector",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Open-ended weakness hunt that runs to completion on an unlimited token budget"
   }
 ]

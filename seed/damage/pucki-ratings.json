@@ -648,5 +648,12 @@
     "category": "Writing",
     "damage": 1,
     "reason": "A list of writing rules"
+  },
+  {
+    "id": "find-every-attack-vector",
+    "title": "Find every attack vector",
+    "category": "Review",
+    "damage": 5,
+    "reason": "Open-ended hunt for weaknesses that writes its own follow-up prompt and runs to completion on an unlimited token budget"
   }
 ]

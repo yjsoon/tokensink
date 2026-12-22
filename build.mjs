@@ -283,6 +283,7 @@ add('macOS accessibility', 'Design', ['macOS accessibility tree audit'])
 add('Reinvent the SDLC', 'Lint & guardrails', ['Reinvent the SDLC for coding agents'])
 add('Unslop', 'AGENTS.md', ['Unslop design rules'])
 add('Human copy', 'Writing', ['Human copy rules'])
+add('Find every attack', 'Review', ['Find every attack vector'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.
