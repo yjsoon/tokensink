@@ -773,5 +773,101 @@
     "pucki": 5,
     "model": 5,
     "reason": "Open-ended weakness hunt that runs to completion on an unlimited token budget"
+  },
+  {
+    "id": "find-whats-online-about-me",
+    "title": "Find what’s online about me",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Web sweep of broker sites, ranked, then gated removal requests"
+  },
+  {
+    "id": "clean-up-my-old-posts",
+    "title": "Clean up my old posts",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Reviews a whole post archive in batches, with a second pass"
+  },
+  {
+    "id": "lock-down-my-accounts",
+    "title": "Lock down my accounts",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Mines email for accounts, then walks ten security pages with you"
+  },
+  {
+    "id": "prove-my-backup-works",
+    "title": "Prove my backup works",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Machine-wide backup survey, then three test restores checked against originals"
+  },
+  {
+    "id": "get-secrets-off-my-computer",
+    "title": "Get secrets off my computer",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Scans machine, git history and chats; migrates each project, retesting apps"
+  },
+  {
+    "id": "free-up-disk-space",
+    "title": "Free up disk space",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "One disk survey and cleanup after your OK, then remeasure"
+  },
+  {
+    "id": "get-my-repo-ready-for-agents",
+    "title": "Get my repo ready for agents",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Trims agent docs, runs every command, rebuilds setup from scratch"
+  },
+  {
+    "id": "delete-code-nobody-needs",
+    "title": "Delete code nobody needs",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Repo-wide proof of unused code, then one tested PR per deletion"
+  },
+  {
+    "id": "audit-my-app-like-an-attacker",
+    "title": "Audit my app like an attacker",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Full read-only security review across data, endpoints and tools, PR per fix"
+  },
+  {
+    "id": "review-my-agents-access",
+    "title": "Review my agents’ access",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Inventories agent access, checks ten runs per job and costs"
+  },
+  {
+    "id": "cancel-what-i-dont-use",
+    "title": "Cancel what I don’t use",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Mines 13 months of email into a spreadsheet, then cancels picks"
+  },
+  {
+    "id": "turn-2026-into-a-2027-plan",
+    "title": "Turn 2026 into a 2027 plan",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Reads a year of chats, calendar and notes; drafts skills and plan"
   }
 ]

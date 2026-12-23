@@ -17,6 +17,7 @@ const categories = {
   Workflow: 'workflow',
   'Lint & guardrails': 'shield-check',
   'AGENTS.md': 'file-text',
+  'Life admin': 'clipboard-list',
 }
 const prompts = []
 const localFiles = new Map()
@@ -284,6 +285,37 @@ add('Reinvent the SDLC', 'Lint & guardrails', ['Reinvent the SDLC for coding age
 add('Unslop', 'AGENTS.md', ['Unslop design rules'])
 add('Human copy', 'Writing', ['Human copy rules'])
 add('Find every attack', 'Review', ['Find every attack vector'])
+add(
+  'Year-end cleanup',
+  [
+    'Life admin',
+    'Life admin',
+    'Life admin',
+    'Life admin',
+    'Lint & guardrails',
+    'Life admin',
+    'AGENTS.md',
+    'Simplification',
+    'Review',
+    'Review',
+    'Life admin',
+    'Life admin',
+  ],
+  [
+    'Find what’s online about me',
+    'Clean up my old posts',
+    'Lock down my accounts',
+    'Prove my backup works',
+    'Get secrets off my computer',
+    'Free up disk space',
+    'Get my repo ready for agents',
+    'Delete code nobody needs',
+    'Audit my app like an attacker',
+    'Review my agents’ access',
+    'Cancel what I don’t use',
+    'Turn 2026 into a 2027 plan',
+  ],
+)
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

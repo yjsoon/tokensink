@@ -655,5 +655,89 @@
     "category": "Review",
     "damage": 5,
     "reason": "Open-ended hunt for weaknesses that writes its own follow-up prompt and runs to completion on an unlimited token budget"
+  },
+  {
+    "id": "find-whats-online-about-me",
+    "title": "Find what’s online about me",
+    "category": "Life admin",
+    "damage": 3,
+    "reason": "Searches broker sites for personal info, ranks it, then prepares removal requests after approval"
+  },
+  {
+    "id": "clean-up-my-old-posts",
+    "title": "Clean up my old posts",
+    "category": "Life admin",
+    "damage": 3,
+    "reason": "Reviews a whole post archive in batches, deletes only picks, then a second pass"
+  },
+  {
+    "id": "lock-down-my-accounts",
+    "title": "Lock down my accounts",
+    "category": "Life admin",
+    "damage": 3,
+    "reason": "Finds accounts from email, then walks through ten security pages with approval"
+  },
+  {
+    "id": "prove-my-backup-works",
+    "title": "Prove my backup works",
+    "category": "Life admin",
+    "damage": 3,
+    "reason": "Surveys backups machine-wide, then test-restores three items and compares"
+  },
+  {
+    "id": "get-secrets-off-my-computer",
+    "title": "Get secrets off my computer",
+    "category": "Lint & guardrails",
+    "damage": 4,
+    "reason": "Scans the machine, git history and chats, then migrates each project and retests the apps"
+  },
+  {
+    "id": "free-up-disk-space",
+    "title": "Free up disk space",
+    "category": "Life admin",
+    "damage": 2,
+    "reason": "One disk survey and cleanup after approval, then remeasures"
+  },
+  {
+    "id": "get-my-repo-ready-for-agents",
+    "title": "Get my repo ready for agents",
+    "category": "AGENTS.md",
+    "damage": 3,
+    "reason": "Trims agent docs, runs every kept command, rebuilds setup from a clean copy"
+  },
+  {
+    "id": "delete-code-nobody-needs",
+    "title": "Delete code nobody needs",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "Proves unused code repo-wide, then one tested pull request per deletion"
+  },
+  {
+    "id": "audit-my-app-like-an-attacker",
+    "title": "Audit my app like an attacker",
+    "category": "Review",
+    "damage": 4,
+    "reason": "Read-only security review across data copies, endpoints and tools, one pull request per approved fix"
+  },
+  {
+    "id": "review-my-agents-access",
+    "title": "Review my agents’ access",
+    "category": "Review",
+    "damage": 3,
+    "reason": "Inventories agent access, checks ten runs per scheduled job and costs"
+  },
+  {
+    "id": "cancel-what-i-dont-use",
+    "title": "Cancel what I don’t use",
+    "category": "Life admin",
+    "damage": 3,
+    "reason": "Mines 13 months of email into a spreadsheet, then cancels the picks"
+  },
+  {
+    "id": "turn-2026-into-a-2027-plan",
+    "title": "Turn 2026 into a 2027 plan",
+    "category": "Life admin",
+    "damage": 4,
+    "reason": "Reads a year of chats, calendar and notes, then drafts skills, rules and a plan"
   }
 ]

@@ -99,5 +99,14 @@
   "kerning": "The space between pairs of letters. Negative kerning pulls letters closer together than the font designer set them.",
   "eyebrow text": "A short label in small type above a heading, such as “FEATURES” above “Ship faster”.",
   "cracked": "Slang for exceptionally skilled, as in “a cracked engineer”.",
-  "token budget": "The cap on how much text an AI model may read and write for a task. Each token is a word or part of a word, and more tokens cost more."
+  "token budget": "The cap on how much text an AI model may read and write for a task. Each token is a word or part of a word, and more tokens cost more.",
+  "data broker": "A company that collects personal details, such as addresses, phone numbers and relatives, from public records and other sources, and sells them.",
+  "passkey": "A way to sign in without a password. A key stored on your device does the sign-in, unlocked by your fingerprint, face or device PIN.",
+  "two-factor": "Sign-in that asks for a second proof after your password, such as a code from an app or a text message. Also called 2FA.",
+  ".env file": "A file in a project folder that holds settings, often API keys and passwords, in plain text for the app to read when it starts.",
+  "checksum": "A short fingerprint computed from a file’s contents. Two copies with the same checksum are almost certainly identical.",
+  "feature flag": "A switch in the code that turns a feature on or off without a new release. Once the feature is fully launched or dropped, the flag can go.",
+  "webhook": "A web address one service calls to tell another that something happened, such as a payment going through.",
+  "prompt injection": "Text placed in something an AI model reads, such as a web page or email, that tries to override the instructions the model was given.",
+  "MCP server": "A program that connects an AI agent to another service’s tools and data, using the Model Context Protocol."
 }

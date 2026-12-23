@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (94 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (106 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -98,11 +98,23 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (94 
 | 92 | unslop-design-rules | Unslop design rules | AGENTS.md | 1 Light | A list of design rules |
 | 93 | human-copy-rules | Human copy rules | Writing | 1 Light | A list of writing rules |
 | 94 | find-every-attack-vector | Find every attack vector | Review | 5 Wrecking ball | Open-ended hunt for weaknesses that writes its own follow-up prompt and runs to completion on an unlimited token budget |
+| 95 | find-whats-online-about-me | Find what’s online about me | Life admin | 3 Solid | Searches broker sites for personal info, ranks it, then prepares removal requests after approval |
+| 96 | clean-up-my-old-posts | Clean up my old posts | Life admin | 3 Solid | Reviews a whole post archive in batches, deletes only picks, then a second pass |
+| 97 | lock-down-my-accounts | Lock down my accounts | Life admin | 3 Solid | Finds accounts from email, then walks through ten security pages with approval |
+| 98 | prove-my-backup-works | Prove my backup works | Life admin | 3 Solid | Surveys backups machine-wide, then test-restores three items and compares |
+| 99 | get-secrets-off-my-computer | Get secrets off my computer | Lint & guardrails | 4 Heavy | Scans the machine, git history and chats, then migrates each project and retests the apps |
+| 100 | free-up-disk-space | Free up disk space | Life admin | 2 Modest | One disk survey and cleanup after approval, then remeasures |
+| 101 | get-my-repo-ready-for-agents | Get my repo ready for agents | AGENTS.md | 3 Solid | Trims agent docs, runs every kept command, rebuilds setup from a clean copy |
+| 102 | delete-code-nobody-needs | Delete code nobody needs | Simplification | 4 Heavy | Proves unused code repo-wide, then one tested pull request per deletion |
+| 103 | audit-my-app-like-an-attacker | Audit my app like an attacker | Review | 4 Heavy | Read-only security review across data copies, endpoints and tools, one pull request per approved fix |
+| 104 | review-my-agents-access | Review my agents’ access | Review | 3 Solid | Inventories agent access, checks ten runs per scheduled job and costs |
+| 105 | cancel-what-i-dont-use | Cancel what I don’t use | Life admin | 3 Solid | Mines 13 months of email into a spreadsheet, then cancels the picks |
+| 106 | turn-2026-into-a-2027-plan | Turn 2026 into a 2027 plan | Life admin | 4 Heavy | Reads a year of chats, calendar and notes, then drafts skills, rules and a plan |
 
 ## Distribution
 
 - 1 Light: 17
-- 2 Modest: 17
-- 3 Solid: 22
-- 4 Heavy: 24
+- 2 Modest: 18
+- 3 Solid: 29
+- 4 Heavy: 28
 - 5 Wrecking ball: 14
