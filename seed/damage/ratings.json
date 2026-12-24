@@ -885,5 +885,86 @@
     "pucki": 3,
     "model": 3,
     "reason": "Splits the task, subagent critique, then a full second pass"
+  },
+  {
+    "id": "keep-agent-history-for-6-months",
+    "title": "Keep agent history for 6 months",
+    "damage": 2,
+    "pucki": 2,
+    "model": 2,
+    "reason": "One pass over agent configs to extend history retention"
+  },
+  {
+    "id": "compute-bottleneck-audit",
+    "title": "Compute bottleneck audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Mines agent history for compute bottlenecks, then opens ranked PRs"
+  },
+  {
+    "id": "slow-tool-call-audit",
+    "title": "Slow tool call audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Mines agent history for slow tool calls, then opens ranked PRs"
+  },
+  {
+    "id": "hidden-10x-win-hunt",
+    "title": "Hidden 10x win hunt",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Subagent hunt, worktree per fix, re-prompted to keep hunting forever"
+  },
+  {
+    "id": "turn-history-into-evals",
+    "title": "Turn history into evals",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Mines fleet history into evals, then iterates for hours in parallel"
+  },
+  {
+    "id": "slop-audit",
+    "title": "Slop audit",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Many subagents read every file; second agent challenges each finding"
+  },
+  {
+    "id": "cost-and-wait-audit",
+    "title": "Cost and wait audit",
+    "damage": 5,
+    "pucki": 5,
+    "model": 5,
+    "reason": "Agent per idea and PR, CI watched, loops until two dry rounds"
+  },
+  {
+    "id": "clean-up-useless-prs-and-issues",
+    "title": "Clean up useless PRs and issues",
+    "damage": 5,
+    "pucki": 4,
+    "model": 5,
+    "astra": 5,
+    "reason": "Thirty agents at a time review every open item, then recheck"
+  },
+  {
+    "id": "purge-useless-unit-tests",
+    "title": "Purge useless unit tests",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Ten suite runs, 30 days of failures, cheap swarm, one PR"
+  },
+  {
+    "id": "make-ci-way-faster",
+    "title": "Make CI way faster",
+    "damage": 4,
+    "pucki": 4,
+    "model": 4,
+    "reason": "Measured CI PRs and platform evaluation, aiming for a 4× speedup"
   }
 ]

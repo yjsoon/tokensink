@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (108 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (118 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -112,11 +112,21 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (108
 | 106 | turn-2026-into-a-2027-plan | Turn 2026 into a 2027 plan | Life admin | 4 Heavy | Reads a year of chats, calendar and notes, then drafts skills, rules and a plan |
 | 107 | restate-my-goals | Restate my goals | Workflow | 1 Light | A one-line restatement of goals, no task of its own |
 | 108 | subproblems-and-a-fresh-critique | Subproblems and a fresh critique | Workflow | 3 Solid | Splits the task into subproblems, has a fresh subagent critique, then revises |
+| 109 | keep-agent-history-for-6-months | Keep agent history for 6 months | Workflow | 2 Modest | One pass over agent configs on every machine to extend history retention |
+| 110 | compute-bottleneck-audit | Compute bottleneck audit | Performance | 4 Heavy | Mines agent history for compute bottlenecks, then opens ranked PRs for every win |
+| 111 | slow-tool-call-audit | Slow tool call audit | Performance | 4 Heavy | Mines agent history for slow tool calls, then opens ranked PRs for every win |
+| 112 | hidden-10x-win-hunt | Hidden 10x win hunt | Performance | 5 Wrecking ball | Spawns a subagent hunt in its own thread and re-prompts it every 1–2 hours to keep hunting |
+| 113 | turn-history-into-evals | Turn history into evals | Lint & guardrails | 5 Wrecking ball | Mines fleet-wide history into evals, then iterates on prompts, skills and tools in parallel for hours |
+| 114 | slop-audit | Slop audit | Simplification | 4 Heavy | Subagents read every file against a slop catalog, and a second agent challenges each finding |
+| 115 | cost-and-wait-audit | Cost and wait audit | Performance | 5 Wrecking ball | Vets each idea with a separate agent, one PR per win, and loops until two rounds find nothing |
+| 116 | clean-up-useless-prs-and-issues | Clean up useless PRs and issues | Workflow | 4 Heavy | Reviews every open PR and issue with about 30 agents, then closes approved ones after rechecking |
+| 117 | purge-useless-unit-tests | Purge useless unit tests | Testing | 4 Heavy | Baselines with ten suite runs, mines 30 days of failures, swarms the tests, ships one PR |
+| 118 | make-ci-way-faster | Make CI way faster | Performance | 4 Heavy | Finds CI speedups and evaluates faster platforms, opens measured PRs aiming for 4x |
 
 ## Distribution
 
 - 1 Light: 18
-- 2 Modest: 18
+- 2 Modest: 19
 - 3 Solid: 30
-- 4 Heavy: 28
-- 5 Wrecking ball: 14
+- 4 Heavy: 34
+- 5 Wrecking ball: 17

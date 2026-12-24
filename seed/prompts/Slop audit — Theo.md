@@ -1,0 +1,22 @@
+---
+source: https://x.com/theo/status/2136193762397438207
+author: Theo - t3.gg (@theo)
+date: 2026-12-25
+posted: 2026-12-24T20:14:16Z
+tags: [ai-prompt, simplification, slop, audit, parallel-agents]
+---
+
+# Slop audit — Theo
+
+Context: prompt 6 of 10 in Theo's thread https://x.com/theo/status/2136193752117252340 . In a thread under his post about Claude's holiday reset and 2x limits: "Gonna dump a bunch of prompts below that can improve most codebases for you and your agents :)" His lead-in on this post: "Kill slop in your codebase:"
+
+```
+I'm sending you deep on a SLOP AUDIT. Use a workflow with tons of subagents. Leave no stone unturned.
+
+1. Search the web for real examples of the junk LLMs add to codebases and turn them into a catalog: tests that can't fail, wrappers that do nothing, comments that repeat the code, "legacy" support nobody needs, handling for cases that can't happen, the same logic written three times.
+2. Read every source and test file in full against that catalog. No sampling.
+3. Give every finding to a second agent whose job is to prove the code is needed. Imports aren't the only callers. Check config, entry points, build scripts, dynamic loading and anything other people install or fork.
+4. Merge duplicates so each line is only counted once.
+
+Don't change any code yet. Come back with the types of slop, where they are, how many lines can go, how risky each group is and any real bugs you found along the way.
+```

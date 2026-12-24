@@ -206,7 +206,7 @@ add('Guardrail', 'Lint & guardrails', ['Audit agent guardrails'])
 add('Lock golden', 'Testing', ['Lock golden user paths'], {
   extract: ({ section }) => [section('Prompt')],
 })
-add('Make CI', 'Performance', ['Make CI 20× faster · summary'], {
+add('Make CI 20x', 'Performance', ['Make CI 20× faster · summary'], {
   extract: ({ section }) => [section('Summary')],
 })
 // First commit of the SKILL.md.
@@ -276,7 +276,7 @@ add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
 add('Approval-first', 'Simplification', ['Approval-first repo debloat'])
 add('Timezone', 'Review', ['Timezone and date bug audit'])
 add('Global AGENTS', 'AGENTS.md', ['Global AGENTS.md for design-first UX'])
-add('Hidden', 'Performance', ['Hidden 10x speedup'])
+add('Hidden 10x speedup', 'Performance', ['Hidden 10x speedup'])
 add('Prove it', 'Testing', ['Prove it end to end'])
 add('UI audit', 'Design', ['UI audit for computer-use agents'])
 add('Agent-friendly', 'Design', ['Agent-friendly command palette'])
@@ -330,6 +330,17 @@ add('Prompt stack', 'Workflow', ['Restate my goals'], {
 add('Prompt stack', 'Workflow', ['Subproblems and a fresh critique'], {
   extract: ({ raw }) => [stack(raw)[2]],
 })
+
+add('Keep agent history', 'Workflow', ['Keep agent history for 6 months'])
+add('Compute bottleneck', 'Performance', ['Compute bottleneck audit'])
+add('Slow tool call', 'Performance', ['Slow tool call audit'])
+add('Hidden 10x win', 'Performance', ['Hidden 10x win hunt'])
+add('Turn history', 'Lint & guardrails', ['Turn history into evals'])
+add('Slop audit', 'Simplification', ['Slop audit'])
+add('Cost and wait', 'Performance', ['Cost and wait audit'])
+add('Clean up useless', 'Workflow', ['Clean up useless PRs and issues'])
+add('Purge useless', 'Testing', ['Purge useless unit tests'])
+add('Make CI way', 'Performance', ['Make CI way faster'])
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

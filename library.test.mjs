@@ -218,7 +218,7 @@ test('selected notes yield complete cards in order, without commands or commenta
         cards.slice(0, -1),
         [...body.matchAll(/^• (.+)$/gm)].slice(0, 7).map((m) => m[1]),
       )
-    } else if (/^(Lock golden|Make CI)/.test(name)) {
+    } else if (/^(Lock golden|Make CI 20x)/.test(name)) {
       assert.deepEqual(cards, [body.split(/^## (?:Prompt|Summary)$/m)[1].trim()])
     } else {
       const expected = []

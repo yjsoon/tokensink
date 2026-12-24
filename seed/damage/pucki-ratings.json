@@ -753,5 +753,75 @@
     "category": "Workflow",
     "damage": 3,
     "reason": "Splits the task into subproblems, has a fresh subagent critique, then revises"
+  },
+  {
+    "id": "keep-agent-history-for-6-months",
+    "title": "Keep agent history for 6 months",
+    "category": "Workflow",
+    "damage": 2,
+    "reason": "One pass over agent configs on every machine to extend history retention"
+  },
+  {
+    "id": "compute-bottleneck-audit",
+    "title": "Compute bottleneck audit",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Mines agent history for compute bottlenecks, then opens ranked PRs for every win"
+  },
+  {
+    "id": "slow-tool-call-audit",
+    "title": "Slow tool call audit",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Mines agent history for slow tool calls, then opens ranked PRs for every win"
+  },
+  {
+    "id": "hidden-10x-win-hunt",
+    "title": "Hidden 10x win hunt",
+    "category": "Performance",
+    "damage": 5,
+    "reason": "Spawns a subagent hunt in its own thread and re-prompts it every 1–2 hours to keep hunting"
+  },
+  {
+    "id": "turn-history-into-evals",
+    "title": "Turn history into evals",
+    "category": "Lint & guardrails",
+    "damage": 5,
+    "reason": "Mines fleet-wide history into evals, then iterates on prompts, skills and tools in parallel for hours"
+  },
+  {
+    "id": "slop-audit",
+    "title": "Slop audit",
+    "category": "Simplification",
+    "damage": 4,
+    "reason": "Subagents read every file against a slop catalog, and a second agent challenges each finding"
+  },
+  {
+    "id": "cost-and-wait-audit",
+    "title": "Cost and wait audit",
+    "category": "Performance",
+    "damage": 5,
+    "reason": "Vets each idea with a separate agent, one PR per win, and loops until two rounds find nothing"
+  },
+  {
+    "id": "clean-up-useless-prs-and-issues",
+    "title": "Clean up useless PRs and issues",
+    "category": "Workflow",
+    "damage": 4,
+    "reason": "Reviews every open PR and issue with about 30 agents, then closes approved ones after rechecking"
+  },
+  {
+    "id": "purge-useless-unit-tests",
+    "title": "Purge useless unit tests",
+    "category": "Testing",
+    "damage": 4,
+    "reason": "Baselines with ten suite runs, mines 30 days of failures, swarms the tests, ships one PR"
+  },
+  {
+    "id": "make-ci-way-faster",
+    "title": "Make CI way faster",
+    "category": "Performance",
+    "damage": 4,
+    "reason": "Finds CI speedups and evaluates faster platforms, opens measured PRs aiming for 4x"
   }
 ]

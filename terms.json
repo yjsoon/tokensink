@@ -108,5 +108,10 @@
   "feature flag": "A switch in the code that turns a feature on or off without a new release. Once the feature is fully launched or dropped, the flag can go.",
   "webhook": "A web address one service calls to tell another that something happened, such as a payment going through.",
   "prompt injection": "Text placed in something an AI model reads, such as a web page or email, that tries to override the instructions the model was given.",
-  "MCP server": "A program that connects an AI agent to another service’s tools and data, using the Model Context Protocol."
+  "MCP server": "A program that connects an AI agent to another service’s tools and data, using the Model Context Protocol.",
+  "eval": "A fixed set of tasks used to score how well an AI system performs, run again after each change to compare results.",
+  "system prompt": "The standing instructions an AI model receives before any conversation, setting its role, rules and tools.",
+  "tool call": "A request from an AI model to run an outside tool and give it the result.",
+  "wall time": "The real time a task takes from start to finish, including any waiting.",
+  "rate limit": "A cap a service puts on how many requests a client can make in a given period. Requests over the cap are slowed or refused."
 }
