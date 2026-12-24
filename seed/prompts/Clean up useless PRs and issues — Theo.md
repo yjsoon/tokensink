@@ -21,5 +21,5 @@ Anything that was touched by a maintainer in the last 7 days should be left alon
 
 Before you close anything, show me the totals, 20 examples including the ones you're least sure about, and 3 sample comments.
 
-Once I approve, recheck each one for new activity right before closing it. Leave a short reason, and say it was an automated pass and we'll reopen it if we got it wrong. Try to be efficient with GitHub rate limits (look at T3 Code's repo if you want help being more efficient with them). Finish with the open items I should look at first.
+Once I approve, recheck each one for new activity right before closing it. Leave a short reason, and say it was an automated pass and we'll reopen it if we got it wrong. Try to be efficient with GitHub rate limits. Finish with the open items I should look at first.
 ```

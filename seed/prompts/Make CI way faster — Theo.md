@@ -13,7 +13,7 @@ Context: prompt 10 of 10 in Theo's thread https://x.com/theo/status/213619375211
 ```
 I am tired of our CI being so slow. I know we can make it at least 2x faster. Aim for 4x.
 
-Find places to break things up and parallelize. Use the T3 Code repo on Github for inspiration, they've managed to get releases across half a dozen platforms built in under 10 minutes.
+Find places to break things up and parallelize so builds and releases stay fast across platforms.
 
 If we're still on stock Github Actions or something similarly slow, evaluate faster platforms like Blacksmith and Depot to help speed things up even further.
 
