@@ -739,5 +739,19 @@
     "category": "Life admin",
     "damage": 4,
     "reason": "Reads a year of chats, calendar and notes, then drafts skills, rules and a plan"
+  },
+  {
+    "id": "restate-my-goals",
+    "title": "Restate my goals",
+    "category": "Workflow",
+    "damage": 1,
+    "reason": "A one-line restatement of goals, no task of its own"
+  },
+  {
+    "id": "subproblems-and-a-fresh-critique",
+    "title": "Subproblems and a fresh critique",
+    "category": "Workflow",
+    "damage": 3,
+    "reason": "Splits the task into subproblems, has a fresh subagent critique, then revises"
   }
 ]

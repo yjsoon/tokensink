@@ -316,6 +316,11 @@ add(
     'Turn 2026 into a 2027 plan',
   ],
 )
+// Section 2 is the existing Deeper card, so it gets no card of its own.
+add('Prompt stack', 'Workflow', ['Restate my goals', 'Subproblems and a fresh critique'], {
+  extract: (_, full) =>
+    [...full.matchAll(/^```\n([\s\S]*?)\n```$/gm)].map((m) => m[1]).filter((_, i) => i !== 1),
+})
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
 // Where they differ, Astra rated the card blind and the final level is the median of the three.

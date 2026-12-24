@@ -235,6 +235,8 @@ test('selected notes yield complete cards in order, without commands or commenta
         }
       }
       assert.equal(start, undefined, name)
+      // Its section 2 is the existing Deeper card.
+      if (name.startsWith('Prompt stack')) expected.splice(1, 1)
       assert.deepEqual(cards, expected, name)
     }
   }

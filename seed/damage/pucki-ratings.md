@@ -1,6 +1,6 @@
 # Token Sink damage ratings: Pucki first pass
 
-Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (106 cards).
+Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (108 cards).
 
 | # | id | title | category | damage | reason |
 |---|---|---|---|---|---|
@@ -110,11 +110,13 @@ Rated from each prompt's full text at https://tokensink.tk.sg/prompts/*.txt (106
 | 104 | review-my-agents-access | Review my agents’ access | Review | 3 Solid | Inventories agent access, checks ten runs per scheduled job and costs |
 | 105 | cancel-what-i-dont-use | Cancel what I don’t use | Life admin | 3 Solid | Mines 13 months of email into a spreadsheet, then cancels the picks |
 | 106 | turn-2026-into-a-2027-plan | Turn 2026 into a 2027 plan | Life admin | 4 Heavy | Reads a year of chats, calendar and notes, then drafts skills, rules and a plan |
+| 107 | restate-my-goals | Restate my goals | Workflow | 1 Light | A one-line restatement of goals, no task of its own |
+| 108 | subproblems-and-a-fresh-critique | Subproblems and a fresh critique | Workflow | 3 Solid | Splits the task into subproblems, has a fresh subagent critique, then revises |
 
 ## Distribution
 
-- 1 Light: 17
+- 1 Light: 18
 - 2 Modest: 18
-- 3 Solid: 29
+- 3 Solid: 30
 - 4 Heavy: 28
 - 5 Wrecking ball: 14

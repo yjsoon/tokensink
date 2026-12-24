@@ -869,5 +869,21 @@
     "pucki": 4,
     "model": 4,
     "reason": "Reads a year of chats, calendar and notes; drafts skills and plan"
+  },
+  {
+    "id": "restate-my-goals",
+    "title": "Restate my goals",
+    "damage": 1,
+    "pucki": 1,
+    "model": 1,
+    "reason": "Restates your goals in your words, no task of its own"
+  },
+  {
+    "id": "subproblems-and-a-fresh-critique",
+    "title": "Subproblems and a fresh critique",
+    "damage": 3,
+    "pucki": 3,
+    "model": 3,
+    "reason": "Splits the task, subagent critique, then a full second pass"
   }
 ]
