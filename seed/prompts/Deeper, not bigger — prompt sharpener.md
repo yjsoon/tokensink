@@ -1,9 +1,14 @@
 ---
-source: screenshot sent by YJ (original author unknown)
+author: Felix Rieseberg (@felixrieseberg)
+sources:
+  - https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
+  - https://x.com/nurijanian/status/2135827030969287106
 saved: 2026-11-30
 tags: [prompts, meta-prompt, sharpen]
 ---
 # Deeper, not bigger: prompt sharpener
+
+From Felix Rieseberg's post, linked from https://x.com/felixrieseberg/status/2110023283169247623 (13 Oct 2026). YJ first saved it from a screenshot; George (@nurijanian) later shared it in his prompt stack.
 
 Run it on a prompt before you send it. It makes the agent rewrite the prompt to ask for deeper work instead of more of it.
 

@@ -12,6 +12,8 @@ Context from the post: "we're back to prompt engineering / my current stack of p
 
 ## 1. Restate my goals (via @poteto)
 
+Original: https://x.com/poteto/status/2104744961904394699 (29 Sep 2026). Poteto's wording ends at "what the problem i'm trying to solve is"; George added "phrase from my perspective".
+
 ```
 restate in your own words what you think my goals are and what the problem i'm trying to solve is. phrase from my perspective
 ```

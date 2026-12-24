@@ -194,7 +194,8 @@ add('Anti-slop', 'AGENTS.md', ['Anti-slop design rules', 'Anti-slop rules, edite
 })
 add('Bombadil', 'Testing', ['Bombadil browser fuzzing'], { coder: [0] })
 add('Break-it', 'Parallel agents', ['Five parallel breakers'])
-add('Deeper', 'Workflow', ['Deeper, not bigger'])
+// The blog post's date, from the X post that links it.
+add('Deeper', 'Workflow', ['Deeper, not bigger'], { published: '2026-10-13' })
 add('Design rules', 'AGENTS.md', ['Combined design rules'], {
   author: 'Vox (@voxyz_ai) and Andrew (@amlinarev)',
   coder: [0],
@@ -316,10 +317,19 @@ add(
     'Turn 2026 into a 2027 plan',
   ],
 )
+// Section 1 is poteto's prompt with George's last phrase, so it keeps her credit and post date.
 // Section 2 is the existing Deeper card, so it gets no card of its own.
-add('Prompt stack', 'Workflow', ['Restate my goals', 'Subproblems and a fresh critique'], {
-  extract: (_, full) =>
-    [...full.matchAll(/^```\n([\s\S]*?)\n```$/gm)].map((m) => m[1]).filter((_, i) => i !== 1),
+const stack = (full) => [...full.matchAll(/^```\n([\s\S]*?)\n```$/gm)].map((m) => m[1])
+add('Prompt stack', 'Workflow', ['Restate my goals'], {
+  author: 'lauren (@poteto)',
+  sources: [
+    'https://x.com/poteto/status/2104744961904394699',
+    'https://x.com/nurijanian/status/2135827030969287106',
+  ],
+  extract: (_, full) => [stack(full)[0]],
+})
+add('Prompt stack', 'Workflow', ['Subproblems and a fresh critique'], {
+  extract: (_, full) => [stack(full)[2]],
 })
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.
