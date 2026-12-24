@@ -60,23 +60,24 @@ function readNote(note) {
       .join('\n')
       .trim()
   }
-  return { meta, raw: prose.join('\n'), full: raw, blocks, section }
+  return { meta, prose: prose.join('\n'), raw, blocks, section }
 }
 
 function add(
   prefix,
   category,
   titles,
-  { author, coder = [], extract, reference, heading, sources: declared, published, label } = {},
+  { author, coder = [], extract, reference, sources: declared, published, label } = {},
 ) {
   const matches = notes.filter((n) => n.endsWith('.md') && n.startsWith(prefix))
   if (matches.length !== 1)
     throw Error(`Expected one note starting with ${prefix}, found ${matches.length}`)
   const [note] = matches
-  const { meta, raw, full, blocks: fenced, section } = readNote(note)
+  const parsed = readNote(note)
+  const { meta, prose, section } = parsed
   const sources =
     declared ??
-    [meta.sources ?? meta.source ?? raw.match(/^Source: (https:\/\/\S+)/m)?.[1] ?? 'Seed note'].flat()
+    [meta.sources ?? meta.source ?? prose.match(/^Source: (https:\/\/\S+)/m)?.[1] ?? 'Seed note'].flat()
   if (!sources.length || sources.some((s) => typeof s !== 'string' || !s.trim())) {
     throw Error(`Invalid sources in ${note}`)
   }
@@ -89,9 +90,10 @@ function add(
       })
     : (published ?? String(meta.date ?? meta.saved ?? seeded))
   const approximate = !status && !published
-  const image = raw.match(/!\[\[attachments\/([\w-]+\.png)\]\]/)?.[1]
-  const blocks = heading ? [section(heading)] : (extract?.(raw, full) ?? fenced)
+  const blocks = extract ? extract(parsed) : parsed.blocks
   if (blocks.length !== titles.length) throw Error(`Check prompt count in ${note}`)
+  const image = local.length && prose.match(/!\[\[attachments\/([\w-]+\.png)\]\]/)?.[1]
+  if (image) localFiles.set(`/${image}`, readFileSync(`seed/prompts/attachments/${image}`))
   blocks.forEach((text, i) => {
     if (!text.trim()) throw Error(`Empty prompt in ${note}`)
     const group = Array.isArray(category) ? category[i] : category
@@ -111,11 +113,8 @@ function add(
       label,
       reference: reference && section(reference),
     }
-    if (local.length && image) {
+    if (image) {
       p.localSource = `/${image}`
-      if (!localFiles.has(p.localSource)) {
-        localFiles.set(p.localSource, readFileSync(`seed/prompts/attachments/${image}`))
-      }
     } else if (local.length) {
       const slug = note.replace(/\.md$/, '').toLowerCase().replace(/\W+/g, '-')
       p.localSource = `/${slug}${blocks.length > 1 ? `-${i + 1}` : ''}.txt`
@@ -155,8 +154,8 @@ add(
     'Game-feel vocabulary',
   ],
   {
-    extract: (raw) => {
-      const [intro, words] = raw.split('some words to yell at the swarm:')
+    extract: ({ prose }) => {
+      const [intro, words] = prose.split('some words to yell at the swarm:')
       return [...intro.matchAll(/^• (.+)$/gm)].map((m) => m[1]).concat(words.trim())
     },
   },
@@ -166,7 +165,7 @@ add(
   ['Simplification', 'Workflow', 'Review', 'Workflow'],
   ['Simplify a diff', 'Incremental commits', 'API and documentation pass', 'Agent handoff'],
   {
-    extract: (raw) => [...raw.matchAll(/^> (.+)$/gm)].map((m) => m[1]),
+    extract: ({ prose }) => [...prose.matchAll(/^> (.+)$/gm)].map((m) => m[1]),
     // The screenshotted note says "dated September 10, 2026".
     published: '2026-09-10',
   },
@@ -205,10 +204,10 @@ add('Fix folksy', 'Writing', ['Fix folksy UI copy'])
 add('Frontend', 'Simplification', ['Frontend simplification audit'])
 add('Guardrail', 'Lint & guardrails', ['Audit agent guardrails'])
 add('Lock golden', 'Testing', ['Lock golden user paths'], {
-  heading: 'Prompt',
+  extract: ({ section }) => [section('Prompt')],
 })
 add('Make CI', 'Performance', ['Make CI 20× faster · summary'], {
-  heading: 'Summary',
+  extract: ({ section }) => [section('Summary')],
 })
 // First commit of the SKILL.md.
 add('Minimal', 'Testing', ['Minimal risk-based tests'], { published: '2026-11-06' })
@@ -229,7 +228,7 @@ add(
     'Promote hot JSONB keys',
   ],
   {
-    extract: (raw) => [...raw.matchAll(/^\d\. (.+)$/gm)].map((m) => m[1]),
+    extract: ({ prose }) => [...prose.matchAll(/^\d\. (.+)$/gm)].map((m) => m[1]),
   },
 )
 add('Security audit', 'Review', ['Run a six-phase security audit'])
@@ -271,7 +270,7 @@ add('XQC', 'Parallel agents', ['XQC-SWARM skill'], {
   sources: ['https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'],
   published: '2026-12-12',
   label: 'Tongue in cheek',
-  extract: (_, full) => [full.trimEnd()],
+  extract: ({ raw }) => [raw.trimEnd()],
 })
 add('pstack', 'Lint & guardrails', ['pstack NSWF prompt'])
 add('Approval-first', 'Simplification', ['Approval-first repo debloat'])
@@ -326,10 +325,10 @@ add('Prompt stack', 'Workflow', ['Restate my goals'], {
     'https://x.com/poteto/status/2104744961904394699',
     'https://x.com/nurijanian/status/2135827030969287106',
   ],
-  extract: (_, full) => [stack(full)[0]],
+  extract: ({ raw }) => [stack(raw)[0]],
 })
 add('Prompt stack', 'Workflow', ['Subproblems and a fresh critique'], {
-  extract: (_, full) => [stack(full)[2]],
+  extract: ({ raw }) => [stack(raw)[2]],
 })
 
 // Each card's final damage, with Pucki's first pass and Opus's blind rating kept beside it.

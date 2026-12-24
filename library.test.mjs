@@ -16,12 +16,13 @@ import test from 'node:test'
 const notes = readdirSync('seed/prompts').filter((name) => name.endsWith('.md'))
 const seed = (name) => readFileSync(`seed/prompts/${name}`, 'utf8').replaceAll('\r\n', '\n')
 const { prompts, terms } = JSON.parse(readFileSync('dist/library.json'))
+const byNote = Object.groupBy(prompts, (p) => p.note)
 const models = JSON.parse(readFileSync('models.json'))
 // YJ supplied this source; the note is the SKILL.md itself.
 const xqc = 'https://github.com/malonehedges/XQC-SWARM/blob/main/SKILL.md'
 
 test('every seed note has at least one card', () => {
-  assert.deepEqual(notes.filter((name) => !prompts.some((p) => p.note === name)), [])
+  assert.deepEqual(Object.keys(byNote).sort(), notes.toSorted())
 })
 
 test('post dates are exact unless the note has no dated source, and not after the note was saved', () => {
@@ -196,10 +197,9 @@ test('original and edited cards keep distinct credits and ordered sources', () =
 })
 
 test('selected notes yield complete cards in order, without commands or commentary', () => {
-  for (const name of new Set(prompts.map((p) => p.note))) {
+  for (const [name, entries] of Object.entries(byNote)) {
     const raw = seed(name)
-    const cards = prompts.filter((p) => p.note === name).map((p) => p.text)
-    assert.ok(cards.length, name)
+    const cards = entries.map((p) => p.text)
     const body = raw.split('\n## Note (Coder)')[0].trimEnd()
     if (name.startsWith('XQC')) {
       assert.deepEqual(cards, [raw.trimEnd()])
