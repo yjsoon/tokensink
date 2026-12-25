@@ -124,7 +124,7 @@ async function copy(button, text) {
 
 const all = 'All prompts'
 let category = all
-const view = { sort: null, hideOld: false, light: false }
+const view = { sort: 'newest', hideOld: false, light: false }
 results.textContent = ''
 const entries = (glossary ? [] : prompts).map((p, id) => {
   const stamp = age(p)
@@ -188,20 +188,22 @@ if (filters) {
     <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>
     <button aria-pressed="false" data-name="light">${icons.feather}Light only</button>`
   // Approximate dates are only upper bounds, so they sort after every exact date.
-  const sorts = {
-    newest: (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt),
-    damage: (a, b) => b.damage - a.damage,
+  const newest = (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt)
+  const sorts = { newest, damage: (a, b) => b.damage - a.damage || newest(a, b) }
+  const sort = () => {
+    for (const other of $('#view').querySelectorAll('[data-sort]'))
+      other.ariaPressed = String(other.dataset.sort === view.sort)
+    results.prepend(...entries.toSorted(sorts[view.sort]).map((entry) => entry.article))
   }
+  sort()
   $('#view').onclick = (e) => {
     const button = e.target.closest('button')
     if (!button) return
-    const { name, sort } = button.dataset
-    if (sort) {
-      view.sort = view.sort === sort ? null : sort
-      for (const other of $('#view').querySelectorAll('[data-sort]'))
-        other.ariaPressed = String(other.dataset.sort === view.sort)
-      const sorted = view.sort ? entries.toSorted(sorts[view.sort]) : entries
-      results.prepend(...sorted.map((entry) => entry.article))
+    const { name, sort: choice } = button.dataset
+    if (choice) {
+      // Newest first is the default, so turning another sort off returns to it.
+      view.sort = view.sort === choice ? 'newest' : choice
+      sort()
     } else {
       view[name] = !view[name]
       button.ariaPressed = String(view[name])
