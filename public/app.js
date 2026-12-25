@@ -187,8 +187,8 @@ if (filters) {
     <button aria-pressed="false" data-sort="damage">${icons.flame}Sort by damage</button>
     <button aria-pressed="false" data-name="hideOld">${icons['eye-off']}Hide old</button>
     <button aria-pressed="false" data-name="light">${icons.feather}Light only</button>`
-  // Approximate dates are only upper bounds, so they sort after every exact date.
-  const newest = (a, b) => a.approximate - b.approximate || b.publishedAt.localeCompare(a.publishedAt)
+  // Approximate cards sort by their saved date, after exact cards from the same day.
+  const newest = (a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.approximate - b.approximate
   const sorts = { newest, damage: (a, b) => b.damage - a.damage || newest(a, b) }
   const sort = () => {
     for (const other of $('#view').querySelectorAll('[data-sort]'))
